@@ -61,12 +61,12 @@ export const HOME_TEXTOS = {
     titulo: 'Produtos de qualidade, design sofisticado e acabamento que valorizam cada espaço.',
     lead: 'Pisos, revestimentos, metais e louças para quem constrói com cuidado em cada detalhe.',
   },
-  // Full-width band under the hero. Temporary art: a 821×477 screenshot with the text baked in.
-  // To swap it, replace the file (or point `imagem` to the new one) and adjust `fundo` to its background color.
+  // Full-width band under the hero: the client's art (imagens/home/do-teto-ao-chao.png, transparent
+  // background, light text), cropped and exported to WebP. `fundo` is the band color behind it.
   faixa: {
     imagem: url('/home/do-teto-ao-chao.webp'),
-    largura: 821,
-    altura: 477,
+    largura: 1600,
+    altura: 936,
     alt: 'Do teto ao chão, Modaza: ilustração de uma casa em corte, com piscina, deck, cozinha, sala, quarto e banheiro mobiliados.',
     fundo: '#3c3c3c',
   },
