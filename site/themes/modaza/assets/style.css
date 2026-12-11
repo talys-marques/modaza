@@ -701,6 +701,78 @@ a.chip:hover {
   transform: rotate(180deg);
 }
 
+/* Item do menu com subitens (Configurações → Menu): lista simples que abre embaixo dele */
+.nav__item--sub {
+  position: relative;
+}
+
+.nav__item--sub .nav__link:not(.nav__link--titulo) {
+  padding-right: 0.15rem;
+}
+
+.nav__link--titulo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.nav__link--titulo svg {
+  width: 1rem;
+  height: 1rem;
+  transition: transform 0.2s var(--ease);
+}
+
+.nav__drop {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  z-index: 1;
+  min-width: 13rem;
+  margin: 0;
+  padding: 0.5rem 0;
+  list-style: none;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: 0 24px 40px -24px rgb(51 51 51 / 0.25);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity 0.2s var(--ease), transform 0.2s var(--ease), visibility 0.2s;
+}
+
+.nav__item--sub:hover .nav__drop,
+.nav__item--sub:focus-within .nav__drop,
+.nav__item--sub[data-open] .nav__drop {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.nav__item--sub:hover .nav__toggle svg,
+.nav__item--sub[data-open] .nav__toggle svg,
+.nav__item--sub:hover .nav__link--titulo svg,
+.nav__item--sub[data-open] .nav__link--titulo svg {
+  transform: rotate(180deg);
+}
+
+.nav__drop a {
+  display: block;
+  padding: 0.55rem 1.1rem;
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav__drop a:hover,
+.nav__drop a[aria-current='page'] {
+  color: var(--ink);
+}
+
 .mega__inner {
   display: grid;
   grid-template-columns: repeat(var(--cols), minmax(0, 1fr)) auto;
@@ -2607,6 +2679,28 @@ a.chip:hover {
 
 .contact-form :user-invalid {
   border-color: #a3261b;
+}
+
+/* Caixa de marcar (campo "Caixa de marcar" do painel) */
+.contact-form .check {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.contact-form .check input {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-top: 0.1rem;
+  flex: none;
+  accent-color: var(--ink);
+}
+
+.contact-form .check input:user-invalid {
+  outline: 2px solid #a3261b;
+  outline-offset: 1px;
 }
 
 @media (max-width: 34rem) {

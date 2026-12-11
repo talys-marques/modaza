@@ -1,24 +1,6 @@
 {
     "title": "Contatos, revendas e rodapé",
     "fields": {
-        "menu": [
-            {
-                "texto": "Catálogos",
-                "link": "/catalogos/"
-            },
-            {
-                "texto": "Onde encontrar",
-                "link": "/#ondeencontrar"
-            },
-            {
-                "texto": "Garantia",
-                "link": "/garantia/"
-            },
-            {
-                "texto": "Atendimento",
-                "link": "/atendimento-ao-cliente/"
-            }
-        ],
         "contato": {
             "email": "contato@modaza.com.br",
             "whatsapp": "(51) 99501-6168",
@@ -102,11 +84,6 @@
                 "home": "sim"
             }
         ],
-        "formulario": {
-            "tipos": "Dúvida\nReclamação\nSugestão\nAssistência técnica\nQuero ser uma assistência técnica autorizada\nQuero ser um distribuidor/representante",
-            "emarsys_form": "",
-            "emarsys_campos": "inp_1, inp_3, , , "
-        },
         "rodape": {
             "frase": "Faz parte da sua vida",
             "texto": "Produtos para construir, decorar e iluminar ambientes com design, qualidade e acabamento superior.",

@@ -16,6 +16,7 @@ return [
     'schema' => 'ItemPage',
     'path' => '/produtos/',
     'index' => 'modaza_indice_produto',
+    'menu' => 'search', // Configurações → Menu: os 300+ produtos só aparecem ao buscar
     'description' => 'Um produto do catálogo. Aparece na página da linha e das subcategorias escolhidas. Rascunho = fora do site.',
     'fields' => [
         'sku' => Field::text('SKU', 'Código do produto, só números. Ex.: 100019146. Não pode repetir.'),

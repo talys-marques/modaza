@@ -9,12 +9,16 @@ ou push lá) com o que a Modaza precisa. O time de negócio cuida de tudo pelo p
 - **Conteúdo do site:** página inicial, linhas de produtos (Construir, Decorar, Iluminar,
   Proteger), Todos os produtos, Catálogos, Garantia, Atendimento ao cliente, Satisfação e
   "Contatos, revendas e rodapé" (vale para todas as páginas).
+- **Configurações → Menu:** o menu do topo. O item que leva à página "Todos os produtos" abre o
+  mega menu com as linhas e subcategorias (montado sozinho pelo tema); dá para mudar a ordem, os
+  nomes, incluir páginas ou links e colocar subitens (abrem uma lista ao passar o mouse).
 
 | O quê | Onde |
 |---|---|
 | Visual, templates e campos das páginas | tema `themes/modaza/` (`layout.php`, `templates/`, `partials/`, `fields/`, `assets/`) |
 | Textos iniciais das páginas | `themes/modaza/content/*.json` |
 | Funções do catálogo (linhas, subcategorias, cartões, relacionados) | `themes/modaza/functions.php` |
+| Formulário de contato: campos, ocultos e envio à Emarsys | painel: Conteúdo do site → Atendimento ao cliente → Formulário; código: `themes/modaza/partials/formulario.php` e `assets/script.js` (sem ID do formulário, abre um e-mail para o contato de "Contatos, revendas e rodapé") |
 | Instalação e importação dos produtos | `themes/modaza/instalar.php` |
 | Imagens fixas (revendas, faixa da home) e certificados de garantia | `public/assets/img/` e `public/arquivos/garantia/` |
 | Referência visual (site antigo em Astro, não publicado) | pasta acima de `site/` |
@@ -54,6 +58,9 @@ base, mantenha:
   `/categoria-produto/{slug}/`).
 - `app/routes/site.php`: uma rota `{prefixo}/{slug}` para cada modelo com `'path'`.
 - `app/Site.php`: `Site::single()` recebe o prefixo e só abre páginas do modelo certo.
+- `app/SiteContent.php` e `app/Menu.php`: modelo com `'menu' => 'search'` (o `produto`) só aparece
+  ao buscar no seletor de Configurações → Menu, e páginas `'shared'` ("Contatos, revendas e
+  rodapé") nunca aparecem nele (`Menu::search()`).
 - `app/Posts.php`: `indexItem()` grava o resumo `'index'` (o catálogo lista 300+ produtos sem abrir
   os arquivos) e a troca de endereço cria o redirecionamento com o prefixo.
 

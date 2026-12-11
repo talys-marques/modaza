@@ -278,20 +278,38 @@ function modaza_caminho(): string
     return strip_base((string) parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH));
 }
 
-/** Links de uma lista do painel (texto + link) prontos para o menu: marca o da página atual. */
-function modaza_links(array $lista): array
+/**
+ * Menu do topo, de Configurações → Menu (Menu::links() do núcleo), pronto para o layout.php.
+ * O primeiro item que leva a $produtos (a página "Todos os produtos") ganha 'mega' = true: abre o
+ * mega menu com as linhas e subcategorias; assim o time escolhe a posição dele no menu.
+ * Cada item: label, url ('' = só abre os subitens), new_tab, current, active, mega, children.
+ */
+function modaza_menu(string $produtos): array
 {
-    $atual = modaza_caminho();
-    $links = [];
-    foreach ($lista as $l) {
-        if (trim($l['texto']) === '' || $l['link'] === '') {
-            continue;
-        }
-        $caminho = strip_base((string) parse_url($l['link'], PHP_URL_PATH));
-        $links[] = ['texto' => $l['texto'], 'url' => $l['link'],
-            'atual' => !parse_url($l['link'], PHP_URL_FRAGMENT) && $caminho !== '' && $caminho === $atual];
+    // Só o endereço da página, sem ?busca= nem #parte
+    $caminho = fn(string $u) => parse_url($u, PHP_URL_FRAGMENT) === null && parse_url($u, PHP_URL_QUERY) === null ? rtrim((string) parse_url($u, PHP_URL_PATH), '/') : null;
+    $alvo = $caminho($produtos);
+    $mega = false;
+    $itens = [];
+    foreach (Menu::links() as $link) {
+        $link['mega'] = !$mega && $link['url'] !== '' && $caminho($link['url']) === $alvo;
+        $mega = $mega || $link['mega'];
+        $itens[] = $link;
     }
-    return $links;
+    return $itens;
+}
+
+/** Menu inicial de um site novo (instalar.php): Produtos, Catálogos, Onde encontrar, Garantia, Atendimento. */
+function modaza_menu_padrao(): array
+{
+    $pagina = fn(string $modelo, string $nome = '') => ($p = SiteContent::pageOf($modelo)) ? ['type' => 'page', 'id' => $p['id'], 'label' => $nome] : null;
+    return array_values(array_filter([
+        $pagina('produtos'),
+        $pagina('catalogos'),
+        ['type' => 'link', 'url' => '/#ondeencontrar', 'label' => 'Onde encontrar'],
+        $pagina('garantia'),
+        $pagina('atendimento', 'Atendimento'),
+    ]));
 }
 
 /** Ficha técnica agrupada: [['grupo' => nome, 'pares' => [[atributo, valor]], 'destaques' => [valor]], ...]. */

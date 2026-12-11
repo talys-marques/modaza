@@ -7,7 +7,60 @@
         "formulario": {
             "chamada": "",
             "titulo": "Envie uma mensagem",
-            "texto": "Respondemos pelo e-mail informado."
+            "texto": "Respondemos pelo e-mail informado.",
+            "campos": [
+                {
+                    "rotulo": "Assunto",
+                    "tipo": "lista",
+                    "emarsys": "",
+                    "obrigatorio": "sim",
+                    "opcoes": "Dúvida\nReclamação\nSugestão\nAssistência técnica\nQuero ser uma assistência técnica autorizada\nQuero ser um distribuidor/representante",
+                    "valor": "",
+                    "exemplo": "",
+                    "largura": ""
+                },
+                {
+                    "rotulo": "Nome",
+                    "tipo": "texto",
+                    "emarsys": "inp_1",
+                    "obrigatorio": "sim",
+                    "opcoes": "",
+                    "valor": "",
+                    "exemplo": "",
+                    "largura": "meia"
+                },
+                {
+                    "rotulo": "Telefone ou WhatsApp",
+                    "tipo": "telefone",
+                    "emarsys": "",
+                    "obrigatorio": "",
+                    "opcoes": "",
+                    "valor": "",
+                    "exemplo": "",
+                    "largura": "meia"
+                },
+                {
+                    "rotulo": "E-mail",
+                    "tipo": "email",
+                    "emarsys": "inp_3",
+                    "obrigatorio": "sim",
+                    "opcoes": "",
+                    "valor": "",
+                    "exemplo": "",
+                    "largura": ""
+                },
+                {
+                    "rotulo": "Mensagem",
+                    "tipo": "texto_longo",
+                    "emarsys": "",
+                    "obrigatorio": "sim",
+                    "opcoes": "",
+                    "valor": "",
+                    "exemplo": "Se for sobre um produto, informe o nome ou o código (SKU).",
+                    "largura": ""
+                }
+            ],
+            "emarsys_form": ""
         },
         "garantia": {
             "chamada": "Garantia",

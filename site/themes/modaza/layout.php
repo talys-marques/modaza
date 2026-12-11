@@ -5,9 +5,10 @@
  * Variáveis: $content (HTML da página), $meta (SEO, campos no comentário de app/Seo.php),
  * $site (Configurações), $body_class.
  *
- * - "Produtos" abre o mega menu com as linhas e subcategorias (modaza_linhas()); os outros itens
- *   do menu, os contatos e o rodapé vêm de Conteúdo do site → "Contatos, revendas e rodapé"
- *   (modaza_geral()).
+ * - O menu vem de Configurações → Menu (modaza_menu()). O item que leva à página "Todos os
+ *   produtos" abre o mega menu com as linhas e subcategorias (modaza_linhas()); item com subitens
+ *   abre uma lista simples. Contatos e rodapé vêm de Conteúdo do site → "Contatos, revendas e
+ *   rodapé" (modaza_geral()).
  * - Não carrega o site.css do núcleo (as classes dele colidem com as do tema): o aviso de cookies
  *   e a barra do painel estão no fim de assets/style.css. Também não usa a cor e as fontes de
  *   Configurações: o visual segue o manual da marca.
@@ -17,10 +18,11 @@ $geral = modaza_geral();
 $linhas = modaza_linhas();
 $contato = $geral['contato'] ?? ['email' => '', 'whatsapp' => ''];
 $rodape = $geral['rodape'] ?? ['frase' => '', 'texto' => '', 'colunas' => []];
-$menu = modaza_links($geral['menu'] ?? []);
 $caminho = modaza_caminho();
 $urlProdutos = modaza_url_pagina('produtos', '/produtos/');
-$nomeProdutos = modaza_pagina('produtos')['title'] ?? 'Produtos';
+$menu = modaza_menu($urlProdutos);
+// Nova aba marcada no menu (links externos já ganham target sozinhos em external_links())
+$aba = fn(array $m) => $m['new_tab'] ? ' target="_blank" rel="noopener"' : '';
 $emProdutos = str_starts_with($caminho, '/produtos') || str_starts_with($caminho, '/categoria-produto');
 $whatsapp = modaza_whatsapp($contato['whatsapp']);
 $colunas = array_values(array_filter($rodape['colunas'], fn($c) => trim($c['titulo']) !== ''));
@@ -53,36 +55,69 @@ $colunas = array_values(array_filter($rodape['colunas'], fn($c) => trim($c['titu
 
     <nav class="nav" aria-label="Principal">
       <ul class="nav__list">
-        <li class="nav__item nav__item--mega" data-mega>
-          <a href="<?= e($urlProdutos) ?>" class="nav__link"<?= $emProdutos ? ' aria-current="page"' : '' ?>><?= e($nomeProdutos) ?></a>
-          <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mega-produtos" data-mega-toggle>
-            <?= modaza_icone('chevron-down') ?>
-            <span class="sr-only">Abrir categorias de produtos</span>
-          </button>
-          <div class="mega" id="mega-produtos">
-            <div class="container mega__inner" style="--cols: <?= count($linhas) ?>">
-              <?php foreach ($linhas as $l): ?>
-                <div class="mega__col" data-pilar="<?= e($l['slug']) ?>">
-                  <a href="<?= e($l['url']) ?>" class="mega__title">
-                    <?= modaza_forma($l['slug'], 'mega__shape') ?>
-                    <?= e($l['nome']) ?>
-                    <span><?= count($l['produtos']) ?></span>
-                  </a>
-                  <ul>
-                    <?php foreach ($l['subcategorias'] as $s): ?>
-                      <li><a href="<?= e($s['url']) ?>"><?= e($s['nome']) ?></a></li>
-                    <?php endforeach ?>
-                  </ul>
+        <?php foreach ($menu as $i => $m): ?>
+          <?php if ($m['mega']): ?>
+            <li class="nav__item nav__item--mega" data-drop>
+              <a href="<?= e($m['url']) ?>" class="nav__link"<?= $aba($m) ?><?= $emProdutos ? ' aria-current="page"' : '' ?>><?= e($m['label']) ?></a>
+              <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mega-produtos" data-drop-toggle>
+                <?= modaza_icone('chevron-down') ?>
+                <span class="sr-only">Abrir categorias de produtos</span>
+              </button>
+              <div class="mega" id="mega-produtos">
+                <div class="container mega__inner" style="--cols: <?= count($linhas) + ($m['children'] ? 1 : 0) ?>">
+                  <?php foreach ($linhas as $l): ?>
+                    <div class="mega__col" data-pilar="<?= e($l['slug']) ?>">
+                      <a href="<?= e($l['url']) ?>" class="mega__title">
+                        <?= modaza_forma($l['slug'], 'mega__shape') ?>
+                        <?= e($l['nome']) ?>
+                        <span><?= count($l['produtos']) ?></span>
+                      </a>
+                      <ul>
+                        <?php foreach ($l['subcategorias'] as $s): ?>
+                          <li><a href="<?= e($s['url']) ?>"><?= e($s['nome']) ?></a></li>
+                        <?php endforeach ?>
+                      </ul>
+                    </div>
+                  <?php endforeach ?>
+                  <?php if ($m['children']): ?>
+                    <?php // Subitens do item Produtos em Configurações → Menu: uma coluna a mais ?>
+                    <div class="mega__col">
+                      <ul>
+                        <?php foreach ($m['children'] as $c): ?>
+                          <li><a href="<?= e($c['url']) ?>"<?= $aba($c) ?>><?= e($c['label']) ?></a></li>
+                        <?php endforeach ?>
+                      </ul>
+                    </div>
+                  <?php endif ?>
+                  <a href="<?= e($m['url']) ?>" class="mega__all">Ver todos os produtos <?= modaza_icone('arrow-right') ?></a>
                 </div>
-              <?php endforeach ?>
-              <a href="<?= e($urlProdutos) ?>" class="mega__all">Ver todos os produtos <?= modaza_icone('arrow-right') ?></a>
-            </div>
-          </div>
-        </li>
-        <?php foreach ($menu as $m): ?>
-          <li class="nav__item">
-            <a href="<?= e($m['url']) ?>" class="nav__link"<?= $m['atual'] ? ' aria-current="page"' : '' ?>><?= e($m['texto']) ?></a>
-          </li>
+              </div>
+            </li>
+          <?php elseif ($m['children']): ?>
+            <li class="nav__item nav__item--sub" data-drop>
+              <?php if ($m['url'] !== ''): ?>
+                <a href="<?= e($m['url']) ?>" class="nav__link"<?= $aba($m) ?><?= $m['active'] ? ' aria-current="page"' : '' ?>><?= e($m['label']) ?></a>
+                <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu-sub-<?= $i ?>" data-drop-toggle>
+                  <?= modaza_icone('chevron-down') ?>
+                  <span class="sr-only">Abrir <?= e($m['label']) ?></span>
+                </button>
+              <?php else: ?>
+                <?php // Item sem endereço: o próprio nome abre a lista ?>
+                <button class="nav__link nav__link--titulo" type="button" aria-expanded="false" aria-controls="menu-sub-<?= $i ?>" data-drop-toggle<?= $m['active'] ? ' aria-current="page"' : '' ?>>
+                  <?= e($m['label']) ?> <?= modaza_icone('chevron-down') ?>
+                </button>
+              <?php endif ?>
+              <ul class="nav__drop" id="menu-sub-<?= $i ?>">
+                <?php foreach ($m['children'] as $c): ?>
+                  <li><a href="<?= e($c['url']) ?>"<?= $aba($c) ?><?= $c['current'] ? ' aria-current="page"' : '' ?>><?= e($c['label']) ?></a></li>
+                <?php endforeach ?>
+              </ul>
+            </li>
+          <?php else: ?>
+            <li class="nav__item">
+              <a href="<?= e($m['url']) ?>" class="nav__link"<?= $aba($m) ?><?= $m['current'] ? ' aria-current="page"' : '' ?>><?= e($m['label']) ?></a>
+            </li>
+          <?php endif ?>
         <?php endforeach ?>
       </ul>
     </nav>
@@ -112,23 +147,39 @@ $colunas = array_values(array_filter($rodape['colunas'], fn($c) => trim($c['titu
 
   <div class="mobile-menu" id="menu-mobile" hidden data-menu>
     <nav class="container" aria-label="Menu móvel">
-      <a href="<?= e($urlProdutos) ?>" class="mobile-menu__main">Todos os produtos</a>
-      <?php foreach ($linhas as $l): ?>
-        <details class="mobile-menu__group">
-          <summary>
-            <span class="mobile-menu__pilar"><?= modaza_forma($l['slug'], 'mobile-menu__shape') ?><?= e($l['nome']) ?></span>
-            <?= modaza_icone('chevron-down') ?>
-          </summary>
-          <ul>
-            <li><a href="<?= e($l['url']) ?>">Tudo em <?= e($l['nome']) ?></a></li>
-            <?php foreach ($l['subcategorias'] as $s): ?>
-              <li><a href="<?= e($s['url']) ?>"><?= e($s['nome']) ?></a></li>
-            <?php endforeach ?>
-          </ul>
-        </details>
-      <?php endforeach ?>
       <?php foreach ($menu as $m): ?>
-        <a href="<?= e($m['url']) ?>" class="mobile-menu__main"><?= e($m['texto']) ?></a>
+        <?php if ($m['mega']): ?>
+          <a href="<?= e($m['url']) ?>" class="mobile-menu__main"<?= $aba($m) ?>>Todos os produtos</a>
+          <?php foreach ($linhas as $l): ?>
+            <details class="mobile-menu__group">
+              <summary>
+                <span class="mobile-menu__pilar"><?= modaza_forma($l['slug'], 'mobile-menu__shape') ?><?= e($l['nome']) ?></span>
+                <?= modaza_icone('chevron-down') ?>
+              </summary>
+              <ul>
+                <li><a href="<?= e($l['url']) ?>">Tudo em <?= e($l['nome']) ?></a></li>
+                <?php foreach ($l['subcategorias'] as $s): ?>
+                  <li><a href="<?= e($s['url']) ?>"><?= e($s['nome']) ?></a></li>
+                <?php endforeach ?>
+              </ul>
+            </details>
+          <?php endforeach ?>
+          <?php foreach ($m['children'] as $c): ?>
+            <a href="<?= e($c['url']) ?>" class="mobile-menu__main"<?= $aba($c) ?>><?= e($c['label']) ?></a>
+          <?php endforeach ?>
+        <?php elseif ($m['children']): ?>
+          <details class="mobile-menu__group">
+            <summary><span><?= e($m['label']) ?></span><?= modaza_icone('chevron-down') ?></summary>
+            <ul>
+              <?php if ($m['url'] !== ''): ?><li><a href="<?= e($m['url']) ?>"<?= $aba($m) ?>><?= e($m['label']) ?></a></li><?php endif ?>
+              <?php foreach ($m['children'] as $c): ?>
+                <li><a href="<?= e($c['url']) ?>"<?= $aba($c) ?>><?= e($c['label']) ?></a></li>
+              <?php endforeach ?>
+            </ul>
+          </details>
+        <?php else: ?>
+          <a href="<?= e($m['url']) ?>" class="mobile-menu__main"<?= $aba($m) ?>><?= e($m['label']) ?></a>
+        <?php endif ?>
       <?php endforeach ?>
     </nav>
   </div>

@@ -53,6 +53,12 @@ if (!defined('MODAZA_PILARES')) {
 $log = SiteContent::install($admin['username']);
 echo 'Páginas: ' . count($log['created']) . ' criada(s), ' . count($log['skipped']) . " já existia(m).\n";
 
+// Menu do topo (Configurações → Menu): só troca o do blog novo (só "Início"), nunca um que o time mudou
+if (Menu::items() == Menu::items(Settings::defaults()['menu'])) {
+    Settings::save(['menu' => modaza_menu_padrao()]);
+    echo "Menu do topo: Produtos, Catálogos, Onde encontrar, Garantia e Atendimento.\n";
+}
+
 // 3. Produtos
 /** Linhas de um CSV com ";" (como o Excel em português grava), cada uma como [coluna => valor]. */
 function modaza_csv(string $arquivo): array

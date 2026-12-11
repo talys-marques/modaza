@@ -28,6 +28,9 @@
  *       'index' => fn(array $f) => [...],  [Modaza] resumo dos campos guardado no índice ($item['data']),
  *                                   para listar muitas páginas (catálogo) sem abrir cada arquivo.
  *                                   Recebe os campos completos; endereços de imagem sem a pasta do blog.
+ *       'menu' => 'search',         [Modaza] no seletor de Configurações → Menu, as páginas do modelo só
+ *                                   aparecem ao buscar pelo título (catálogo com centenas de páginas).
+ *                                   Páginas 'shared' nunca aparecem nele (não são públicas).
  *       'fields' => ['titulo' => Field::text('Título'), ...],
  *   ];
  *
@@ -310,6 +313,7 @@ final class SiteContent
             'schema' => in_array($data['schema'] ?? null, Seo::PAGE_TYPES, true) ? $data['schema'] : '',
             'path' => is_string($data['path'] ?? null) && preg_match('#^/[a-z0-9-]+(/[a-z0-9-]+)*/$#', $data['path']) ? $data['path'] : '',
             'index' => is_callable($data['index'] ?? null) ? $data['index'] : null,
+            'menu' => ($data['menu'] ?? '') === 'search' ? 'search' : '', // [Modaza]
             'fields' => $data['fields'],
         ];
     }

@@ -4,12 +4,8 @@ return [
     'label' => 'Contatos, revendas e rodapé',
     'order' => 100,
     'shared' => true,
-    'description' => 'O que se repete no site: o menu do topo, contatos, as revendas de "Onde encontrar", as perguntas frequentes e o rodapé. O item "Produtos" do menu (com as linhas e as subcategorias) é montado sozinho.',
+    'description' => 'O que se repete no site: contatos, as revendas de "Onde encontrar", as perguntas frequentes e o rodapé. O menu do topo fica em Configurações → Menu.',
     'fields' => [
-        'menu' => Field::list('Menu do topo', 'Item', [
-            'texto' => Field::text('Texto', 'Curto. Ex.: Garantia.'),
-            'link' => Field::link('Link', 'Página do site (ex.: /garantia/) ou parte da página inicial (ex.: /#ondeencontrar).'),
-        ], 'texto', 'Aparecem depois de "Produtos", que abre as linhas e as subcategorias. Use as setas para mudar a ordem.'),
         'contato' => Field::group('Contato', [
             'email' => Field::text('E-mail', 'Ex.: contato@modaza.com.br'),
             'whatsapp' => Field::text('WhatsApp', 'Com DDD. Ex.: (51) 99501-6168'),
@@ -28,11 +24,6 @@ return [
             'resposta' => Field::textarea('Resposta'),
             'home' => Field::select('Mostrar na página inicial', ['sim' => 'Sim', '' => 'Não']),
         ], 'pergunta', 'Todas aparecem em Atendimento ao cliente; as marcadas, também na página inicial. Viram resultado especial no Google.'),
-        'formulario' => Field::group('Formulário de contato', [
-            'tipos' => Field::textarea('Assuntos', 'Um por linha. Aparecem na lista "Assunto" do formulário.'),
-            'emarsys_form' => Field::text('ID do formulário na Emarsys', 'Preenchido pelo time de CRM. Vazio: o formulário abre um e-mail para o endereço de contato.'),
-            'emarsys_campos' => Field::text('IDs dos campos na Emarsys', 'Na ordem nome, e-mail, telefone, assunto, mensagem, separados por vírgula. Ex.: inp_1, inp_3, , , '),
-        ]),
         'rodape' => Field::group('Rodapé', [
             'frase' => Field::text('Frase abaixo do logo', 'Ex.: Faz parte da sua vida'),
             'texto' => Field::textarea('Texto ao lado do logo'),

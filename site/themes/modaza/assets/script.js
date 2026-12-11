@@ -41,26 +41,33 @@
     });
     bindToggle(header.querySelector('[data-menu-toggle]'), header.querySelector('[data-menu]'));
 
-    // Mega menu: o mouse abre pelo CSS; a seta abre pelo teclado e no toque
-    var mega = header.querySelector('[data-mega]');
-    var megaToggle = header.querySelector('[data-mega-toggle]');
-    var closeMega = function () {
-      if (!mega) return;
-      mega.removeAttribute('data-open');
-      if (megaToggle) megaToggle.setAttribute('aria-expanded', 'false');
-    };
-    if (megaToggle && mega) {
-      megaToggle.addEventListener('click', function () {
-        var open = !mega.hasAttribute('data-open');
-        mega.toggleAttribute('data-open', open);
-        megaToggle.setAttribute('aria-expanded', String(open));
+    // Mega menu e itens com subitens: o mouse abre pelo CSS; a seta (ou o nome, no item sem
+    // endereço) abre pelo teclado e no toque. Abrir um fecha os outros.
+    var drops = Array.prototype.slice.call(header.querySelectorAll('[data-drop]'));
+    var closeDrops = function (except) {
+      drops.forEach(function (drop) {
+        if (drop === except) return;
+        drop.removeAttribute('data-open');
+        var toggle = drop.querySelector('[data-drop-toggle]');
+        if (toggle) toggle.setAttribute('aria-expanded', 'false');
       });
-    }
+    };
+    drops.forEach(function (drop) {
+      var toggle = drop.querySelector('[data-drop-toggle]');
+      if (!toggle) return;
+      toggle.addEventListener('click', function () {
+        var open = !drop.hasAttribute('data-open');
+        closeDrops(drop);
+        drop.toggleAttribute('data-open', open);
+        toggle.setAttribute('aria-expanded', String(open));
+      });
+    });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') closeMega();
+      if (e.key === 'Escape') closeDrops();
     });
     document.addEventListener('click', function (e) {
-      if (mega && !mega.contains(e.target)) closeMega();
+      // Clique fora fecha tudo; dentro de um item, só os outros
+      closeDrops(drops.filter(function (drop) { return drop.contains(e.target); })[0]);
     });
   }
 
@@ -165,17 +172,35 @@
   }
 
   /* ── Formulário de contato ─────────────────────────────────────────────── */
-  // Envia para o formulário da Emarsys (campos em Conteúdo do site → "Contatos, revendas e rodapé"),
-  // por um iframe escondido, como a pesquisa de satisfação. Sem o ID do formulário, abre um e-mail
-  // para o endereço de contato com a mensagem pronta, para nenhum contato se perder.
+  // Campos em Conteúdo do site → Atendimento ao cliente → Formulário (partials/formulario.php).
+  // Envia os campos com ID da Emarsys (os ocultos com o valor fixo) por um iframe escondido, como a
+  // pesquisa de satisfação. Sem o ID do formulário, abre um e-mail para o endereço de contato com
+  // todos os campos preenchidos, para nenhum contato se perder.
   document.querySelectorAll('[data-contact-form]').forEach(function (form) {
     var config = JSON.parse(form.dataset.config);
     var error = form.querySelector('[data-error]');
     var done = form.querySelector('[data-done]');
     var doneText = form.querySelector('[data-done-text]');
     var submit = form.querySelector('[data-submit]');
+    var controls = Array.prototype.slice.call(form.querySelectorAll('[data-label]'));
 
-    var sendToEmarsys = function (values) {
+    // Valor de um campo: caixa desmarcada = vazio
+    var valueOf = function (el) {
+      if (el.type === 'checkbox') return el.checked ? el.value : '';
+      return el.value.trim();
+    };
+
+    // Campos que vão para a Emarsys: { CID, f, el, inp_1: ..., ... }
+    var emarsysFields = function () {
+      var email = form.querySelector('input[type=email]');
+      var fields = { CID: config.cid, f: config.formId, p: '2', a: 'r', SID: '', UID: '', el: email ? valueOf(email) : '', llid: '', c: '', counted: '', RID: '', mailnow: '' };
+      controls.forEach(function (el) {
+        if (el.dataset.emarsys) fields[el.dataset.emarsys] = valueOf(el);
+      });
+      return fields;
+    };
+
+    var sendToEmarsys = function (fields) {
       return new Promise(function (resolve) {
         var iframe = document.createElement('iframe');
         iframe.name = 'emarsys_' + Date.now();
@@ -186,10 +211,6 @@
         post.action = config.action;
         post.target = iframe.name;
         post.hidden = true;
-        var fields = { CID: config.cid, f: config.formId, p: '2', a: 'r', SID: '', UID: '', el: values.email, llid: '', c: '', counted: '', RID: '', mailnow: '' };
-        Object.keys(config.campos).forEach(function (key) {
-          if (config.campos[key]) fields[config.campos[key]] = values[key] || '';
-        });
         Object.keys(fields).forEach(function (name) {
           var field = document.createElement('input');
           field.name = name;
@@ -203,23 +224,46 @@
       });
     };
 
+    // E-mail com os campos visíveis preenchidos ("Rótulo: valor"); assunto = 1ª lista e 1º texto
+    var mailtoHref = function () {
+      var visible = controls.filter(function (el) { return el.type !== 'hidden' && valueOf(el) !== ''; });
+      // Lista: o texto da opção (não o código); caixa marcada: "Sim"
+      var shown = function (el) {
+        if (el.tagName === 'SELECT') return el.options[el.selectedIndex].text;
+        return el.type === 'checkbox' ? 'Sim' : valueOf(el);
+      };
+      var first = function (selector) {
+        var el = form.querySelector(selector);
+        return el && valueOf(el) !== '' ? shown(el) : '';
+      };
+      var subject = ['[Site]', [first('select[data-label]'), first('input[type=text][data-label]')].filter(Boolean).join(' — ')].join(' ').trim();
+      var body = visible.map(function (el) {
+        return el.tagName === 'TEXTAREA' ? el.dataset.label + ':\n' + shown(el) + '\n' : el.dataset.label + ': ' + shown(el);
+      }).join('\n');
+      return 'mailto:' + config.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    };
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       error.hidden = true;
-      if (!form.checkValidity()) {
-        error.textContent = 'Preencha assunto, nome, e-mail válido e mensagem.';
+      var invalid = controls.filter(function (el) { return el.type !== 'hidden' && !el.checkValidity(); });
+      if (invalid.length) {
+        error.textContent = 'Confira: ' + invalid.map(function (el) {
+          return el.dataset.label + (el.validity.typeMismatch ? ' (formato inválido)' : '');
+        }).join(', ') + '.';
         error.hidden = false;
-        var invalid = form.querySelector(':invalid');
-        if (invalid) invalid.focus();
+        invalid[0].focus();
         return;
       }
-      var values = {};
-      new FormData(form).forEach(function (value, key) { values[key] = String(value); });
 
       if (!config.formId) {
-        var subject = '[Site] ' + values.tipo + ' — ' + values.nome;
-        var body = values.mensagem + '\n\n' + values.nome + '\n' + values.email + (values.telefone ? '\n' + values.telefone : '');
-        location.href = 'mailto:' + config.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+        // Link clicado (e não location.href) abre o aplicativo de e-mail sem sair da página
+        var link = document.createElement('a');
+        link.href = mailtoHref();
+        link.hidden = true;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
         doneText.textContent = 'Abrimos o seu aplicativo de e-mail com a mensagem pronta. Se ele não abrir, escreva para ' + config.email + '.';
         done.hidden = false;
         return;
@@ -227,7 +271,7 @@
 
       submit.disabled = true;
       submit.textContent = 'Enviando…';
-      sendToEmarsys(values).then(function () {
+      sendToEmarsys(emarsysFields()).then(function () {
         form.querySelectorAll('.field, .contact-form__row, .contact-form__legal, [data-submit]').forEach(function (el) { el.hidden = true; });
         doneText.textContent = 'Mensagem enviada! Nossa equipe vai responder no e-mail informado.';
         done.hidden = false;

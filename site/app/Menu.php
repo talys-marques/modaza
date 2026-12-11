@@ -203,10 +203,23 @@ final class Menu
         if ($type === 'category' && $matches('Todas as categorias')) {
             $found[] = ['type' => 'categories', 'label' => ''];
         }
+        $hidden = false;
         if ($type === 'page' || $type === 'post') {
+            // [Modaza] Páginas de modelo 'shared' (não são públicas) ficam fora; as de modelo com
+            // 'menu' => 'search' (os produtos) só aparecem ao buscar. Veja app/SiteContent.php.
+            $skip = [];
+            foreach ($type === 'page' ? SiteContent::templates() : [] as $name => $template) {
+                if ($template['shared'] || ($template['menu'] === 'search' && $query === '')) {
+                    $skip[$name] = $template['menu'] === 'search';
+                }
+            }
             foreach (Posts::query(['type' => $type]) as $item) {
                 if (count($found) > $limit) {
                     break;
+                }
+                if (isset($skip[$item['template'] ?? ''])) {
+                    $hidden = $hidden || $skip[$item['template']];
+                    continue;
                 }
                 if ($matches($item['title'])) {
                     $found[] = ['type' => $type, 'id' => $item['id'], 'label' => ''];
@@ -221,7 +234,7 @@ final class Menu
         }
         return [
             'items' => array_map(fn($item) => self::describe($item), array_slice($found, 0, $limit)),
-            'more' => count($found) > $limit,
+            'more' => count($found) > $limit || $hidden, // [Modaza] mostra a dica "busque pelo título"
         ];
     }
 

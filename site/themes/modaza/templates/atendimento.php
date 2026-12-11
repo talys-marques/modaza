@@ -1,8 +1,8 @@
 <?php
 /**
  * Atendimento ao cliente (/atendimento-ao-cliente/): canais, formulário, chamada para a garantia
- * e perguntas frequentes. Contatos, assuntos do formulário e perguntas vêm de
- * "Contatos, revendas e rodapé" (modaza_geral()).
+ * e perguntas frequentes. Contatos e perguntas vêm de "Contatos, revendas e rodapé"
+ * (modaza_geral()); os campos do formulário, de $fields['formulario'] (partials/formulario.php).
  * @var array $post  @var array $fields
  */
 $geral = modaza_geral();
@@ -56,7 +56,7 @@ $faq = $fields['faq'];
       <?php if ($form['chamada'] !== ''): ?><span class="eyebrow"><?= e($form['chamada']) ?></span><?php endif ?>
       <?php if ($form['titulo'] !== ''): ?><h2><?= e($form['titulo']) ?></h2><?php endif ?>
       <?php if ($form['texto'] !== ''): ?><p class="muted"><?= nl2br(e($form['texto'])) ?></p><?php endif ?>
-      <?= render_file(Themes::file('partials/formulario'), ['geral' => $geral]) ?>
+      <?= render_file(Themes::file('partials/formulario'), ['form' => $form, 'geral' => $geral]) ?>
     </div>
   </div>
 </section>
