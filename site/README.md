@@ -44,7 +44,7 @@ deixam de valer.
   estiver no ar, traga antes o que o time mudou: `php tools/trazer-do-servidor.php` (passo a passo
   no comentário de cada script).
 - Os PDFs dos catálogos (25 a 60 MB cada) não estão no repositório: envie por FTP para
-  `public_html/arquivos/catalogos/`, os nomes listados em Conteúdo do site → Catálogos.
+  `public_html/public/arquivos/catalogos/`, os nomes listados em Conteúdo do site → Catálogos.
 - Scripts de terceiros (Analytics, Emarsys) vão em Painel → Scripts e cookies.
 
 ## Mudanças no núcleo

@@ -22,6 +22,31 @@
   }
   document.querySelectorAll('main img').forEach(aguardarImagem);
 
+  /* ── Entrada ao rolar ──────────────────────────────────────────────────── */
+  // Cabeçalhos de seção (com o marcador de formas) e as grades da home entram uma vez, ao aparecer.
+  // O que já está na tela ao abrir fica como está; com movimento reduzido, nada muda.
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var alvos = [];
+    document.querySelectorAll('main .section span.eyebrow').forEach(function (el) {
+      if (alvos.indexOf(el.parentElement) < 0) alvos.push(el.parentElement);
+    });
+    document.querySelectorAll('main .pillars, main .highlights, main .catalog-strip, main .stores').forEach(function (el) {
+      alvos.push(el);
+    });
+    var revelar = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (entrada) {
+        if (!entrada.isIntersecting) return;
+        entrada.target.classList.add('revelou');
+        revelar.unobserve(entrada.target);
+      });
+    }, { rootMargin: '0px 0px -10% 0px' });
+    alvos.forEach(function (el) {
+      if (el.getBoundingClientRect().top < window.innerHeight) return;
+      el.classList.add('revela');
+      revelar.observe(el);
+    });
+  }
+
   /* ── Cabeçalho ─────────────────────────────────────────────────────────── */
   var header = document.querySelector('[data-header]');
   if (header) {
@@ -271,6 +296,7 @@
 
       submit.disabled = true;
       submit.textContent = 'Enviando…';
+      submit.setAttribute('data-enviando', ''); // as formas se revezam ao lado do texto (style.css)
       sendToEmarsys(emarsysFields()).then(function () {
         form.querySelectorAll('.field, .contact-form__row, .contact-form__legal, [data-submit]').forEach(function (el) { el.hidden = true; });
         doneText.textContent = 'Mensagem enviada! Nossa equipe vai responder no e-mail informado.';

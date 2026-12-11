@@ -342,13 +342,19 @@ textarea {
   flex: none;
   width: 2.75em;
   height: 0.6em;
-  background: var(--forma) left center / contain no-repeat;
+  /* Uma camada por forma, para poderem subir uma de cada vez (animações no fim do arquivo) */
+  background:
+    url(marca/forma-construir.svg) 0 50% / 0.55em no-repeat,
+    url(marca/forma-decorar.svg) 0.733em 50% / 0.55em no-repeat,
+    url(marca/forma-iluminar.svg) 1.467em 50% / 0.55em no-repeat,
+    url(marca/forma-proteger.svg) 2.2em 50% / 0.55em no-repeat;
 }
 
 [data-pilar] .eyebrow::before,
 .eyebrow[data-pilar]::before {
   width: 0.75em;
   height: 0.75em;
+  background: var(--forma) 0 50% / contain no-repeat;
 }
 
 .section--dark .eyebrow {
@@ -2834,14 +2840,103 @@ label.consent-switch { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .consent-switch input, .consent-switch input::after { transition: none; } }
 
 /* ── Imagens carregando (script.js marca data-carregando até a foto chegar) ── */
+/* No centro, as quatro formas se revezam (marca/carregando.svg, que para sozinho com movimento reduzido) */
 img[data-carregando] {
   color: transparent; /* esconde o texto alternativo enquanto carrega */
-  background: linear-gradient(100deg, rgb(0 0 0 / .05) 35%, rgb(0 0 0 / .11) 50%, rgb(0 0 0 / .05) 65%) 0 0 / 250% 100%;
-  animation: img-brilho 1.3s linear infinite;
+  background: url(marca/carregando.svg) center / clamp(1.25rem, 16%, 3rem) no-repeat, rgb(0 0 0 / .05);
 }
 img[data-carregou] { animation: img-aparece .4s ease-out; }
-@keyframes img-brilho { from { background-position: 100% 0; } to { background-position: 0 0; } }
 @keyframes img-aparece { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
-  img[data-carregando], img[data-carregou] { animation: none; }
+  img[data-carregou] { animation: none; }
+}
+
+/* ── Animações com as quatro formas ───────────────────────────────────────── */
+
+/* Botão "Enviando…" do formulário de contato (script.js marca data-enviando) */
+.btn[data-enviando]::before {
+  content: '';
+  flex: none;
+  width: 1.1em;
+  height: 1.1em;
+  background: url(marca/carregando.svg) center / contain no-repeat;
+}
+
+/* As formas do marcador sobem da linha de base, uma de cada vez (com uma forma só, ela sobe sozinha) */
+@keyframes formas-sobem {
+  0% { background-position-y: 1em, 1em, 1em, 1em; }
+  25% { background-position-y: 50%, 1em, 1em, 1em; }
+  50% { background-position-y: 50%, 50%, 1em, 1em; }
+  75% { background-position-y: 50%, 50%, 50%, 1em; }
+  100% { background-position-y: 50%, 50%, 50%, 50%; }
+}
+@keyframes aparece { from { opacity: 0; transform: translateY(14px); } }
+@keyframes frase-revela { from { clip-path: inset(0 100% 0 0); } }
+@keyframes forma-cresce { from { transform: scale(0); } }
+
+/* Montagem da frase "Faz parte da sua vida" (hero ao abrir; Quem somos ao aparecer):
+   o texto se revela da esquerda e as formas crescem da base, na ordem das linhas */
+@media (prefers-reduced-motion: no-preference) {
+  .hero .eyebrow::before { animation: formas-sobem .8s var(--ease) .1s backwards; }
+  .hero__frase svg { animation: frase-revela .7s var(--ease) .3s backwards; }
+  .hero__frase svg path:not([fill='currentColor']),
+  .revelou > .about__frase path:not([fill='currentColor']) {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: forma-cresce .45s var(--ease) .75s backwards;
+  }
+  .hero__frase svg path[fill='#7f97cd'] { animation-delay: .87s; }
+  .hero__frase svg path[fill='#f1bc7c'] { animation-delay: .99s; }
+  .hero__frase svg path[fill='#00829b'] { animation-delay: 1.11s; }
+  .revelou > .about__frase path[fill='#f18a6a'] { animation-delay: .5s; }
+  .revelou > .about__frase path[fill='#7f97cd'] { animation-delay: .62s; }
+  .revelou > .about__frase path[fill='#f1bc7c'] { animation-delay: .74s; }
+  .revelou > .about__frase path[fill='#00829b'] { animation-delay: .86s; }
+}
+
+/* Entrada ao rolar (script.js põe .revela no que está fora da tela e .revelou quando aparece) */
+.revela:not(.revelou) .eyebrow::before { background-position-y: 1em; }
+.revela:not(.revelou) > :not(.eyebrow) { opacity: 0; }
+.revelou .eyebrow::before { animation: formas-sobem .8s var(--ease) backwards; }
+.revelou > :not(.eyebrow) { animation: aparece .7s var(--ease) backwards; }
+.revelou > :nth-child(2) { animation-delay: .08s; }
+.revelou > :nth-child(3) { animation-delay: .16s; }
+.revelou > :nth-child(4) { animation-delay: .24s; }
+.revelou > :nth-child(5) { animation-delay: .32s; }
+.revelou > :nth-child(n + 6) { animation-delay: .4s; }
+.revelou > .about__frase { animation-name: frase-revela; }
+@media print {
+  .revela > * { opacity: 1 !important; animation: none !important; }
+}
+
+/* 404: o círculo sai da fila de formas e vira o zero; depois dá três pulinhos */
+.notfound__figura {
+  display: grid;
+  justify-items: start;
+  gap: 0.9rem;
+  width: 100%;
+  overflow-x: clip;
+  padding-top: 0.2em;
+}
+.notfound__numero {
+  display: flex;
+  align-items: center;
+  gap: 0.12em;
+  font-size: clamp(4.5rem, 3rem + 6vw, 7.5rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.notfound__zero { width: 0.74em; height: 0.74em; flex: none; }
+.notfound__formas { display: flex; gap: 0.45rem; align-items: flex-end; }
+.notfound__formas > * { width: 1.4rem; height: 1.4rem; }
+.notfound__vazio { border: 2px dashed #c9c4bb; border-radius: 50%; }
+/* Começa no espaço vazio da fila (1,4rem, ~30% do zero), sobe num arco e vira o zero */
+@keyframes sai-da-fila {
+  0% { transform: translate(calc(4.4rem - 1.04em), calc(0.5em + 1.6rem)) scale(0.3); }
+  60% { transform: translate(calc((4.4rem - 1.04em) * 0.25), -0.15em) scale(0.9); }
+}
+@keyframes pulinho { 0%, 70%, 100% { transform: translateY(0); } 80% { transform: translateY(-0.12em); } }
+@media (prefers-reduced-motion: no-preference) {
+  .notfound__zero { animation: sai-da-fila 0.9s var(--ease) 0.5s backwards, pulinho 3.2s ease-in-out 1.6s 3; }
 }

@@ -1,7 +1,10 @@
 <?php /** Página não encontrada: busca nos produtos e atalhos para as linhas. */ ?>
 <section class="section">
   <div class="container notfound">
-    <span class="eyebrow">Erro 404</span>
+    <div class="notfound__figura" role="img" aria-label="Erro 404">
+      <span class="notfound__numero"><span>4</span><?= modaza_forma('iluminar', 'notfound__zero') ?><span>4</span></span>
+      <span class="notfound__formas"><?= modaza_forma('construir') ?><?= modaza_forma('decorar') ?><span class="notfound__vazio"></span><?= modaza_forma('proteger') ?></span>
+    </div>
     <h1>Esta página não existe mais.</h1>
     <p class="lead">O endereço pode ter mudado com o novo site. Busque o produto pelo nome ou pelo código (SKU).</p>
     <form class="notfound__search" action="<?= e(modaza_url_pagina('produtos', '/produtos/')) ?>" method="get" role="search">

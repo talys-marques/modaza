@@ -33,7 +33,7 @@ A referência em Astro ainda abre com `npm install` e `npm run dev` (ou `npm run
 
 - [ ] Configurar no painel: dados da empresa em SEO; Analytics e Emarsys em Scripts e cookies
 - [ ] Testar com o time de CRM o envio do formulário de contato e da pesquisa de satisfação (Emarsys)
-- [ ] Publicar na Hostinger: PDFs dos catálogos por FTP em `public_html/arquivos/catalogos/` e o .zip de `site/tools/montar-zip.php`
+- [ ] Publicar na Hostinger: PDFs dos catálogos por FTP em `public_html/public/arquivos/catalogos/` e o .zip de `site/tools/montar-zip.php`
 - [ ] Cliente indicar os lançamentos (Conteúdo → Catálogo → Lançamento: Sim)
 - [ ] Revisar os 22 produtos em rascunho (motivo na "Anotação interna" de cada um)
 - [ ] Confirmar o WhatsApp da KZA Decor (o do site antigo, `wa.me/5195134834`, não tem o código do país)
