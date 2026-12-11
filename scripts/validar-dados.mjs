@@ -3,6 +3,7 @@
 // Uses the same rules as the build, so a passing check means the build will accept the data.
 
 import { catalogo, CatalogError } from '../src/lib/catalogo.mjs';
+import { CHAMADAS_SUBCATEGORIA } from '../src/data/conteudo.mjs';
 
 try {
   const { produtos, emAnalise, pilares } = catalogo();
@@ -10,6 +11,9 @@ try {
   for (const p of pilares) console.log(`  ${p.nome}: ${p.produtos.length} produtos em ${p.subcategorias.length} subcategorias`);
   const semLink = produtos.filter((p) => !p.linkCompra).length;
   if (semLink) console.log(`Aviso: ${semLink} produtos sem link_compra (o botão leva para "Onde encontrar").`);
+  const subcategorias = new Set(pilares.flatMap((p) => p.subcategorias.map((s) => s.nome)));
+  const semPagina = Object.keys(CHAMADAS_SUBCATEGORIA).filter((nome) => !subcategorias.has(nome));
+  if (semPagina.length) console.log(`Aviso: CHAMADAS_SUBCATEGORIA tem subcategorias que não existem no catálogo: ${semPagina.join(', ')}.`);
 } catch (err) {
   console.error(err instanceof CatalogError ? err.message : err);
   process.exit(1);

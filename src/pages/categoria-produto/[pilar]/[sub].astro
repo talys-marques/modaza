@@ -4,6 +4,7 @@ import Base from '../../../layouts/Base.astro';
 import CatalogBrowser from '../../../components/CatalogBrowser.astro';
 import { catalogo } from '../../../lib/catalogo.mjs';
 import { breadcrumbLd, itemListLd } from '../../../lib/seo.mjs';
+import { CHAMADAS_SUBCATEGORIA } from '../../../data/conteudo.mjs';
 
 export function getStaticPaths() {
   return catalogo().pilares.flatMap((pilar) =>
@@ -19,12 +20,17 @@ const breadcrumbs = [
   { label: sub.nome, href: sub.url },
 ];
 const total = sub.produtos.length;
-const descricao = `${total} ${total === 1 ? 'opção' : 'opções'} de ${sub.nome.toLocaleLowerCase('pt-BR')} Modaza, da linha ${pilar.nome}.`;
+const opcoes = `${total} ${total === 1 ? 'opção' : 'opções'}`;
+const chamada = CHAMADAS_SUBCATEGORIA[sub.nome];
+const descricao = chamada ?? `${opcoes} de ${sub.nome.toLocaleLowerCase('pt-BR')} Modaza, da linha ${pilar.nome}.`;
+const metaDescricao = chamada
+  ? `${chamada} Veja ${total === 1 ? 'a opção' : `as ${opcoes}`} Modaza, com fotos, especificações técnicas e onde comprar.`
+  : `${descricao} Veja fotos, especificações técnicas e onde comprar.`;
 ---
 
 <Base
   title={`${sub.nome} — ${pilar.nome}`}
-  description={`${descricao} Veja fotos, especificações técnicas e onde comprar.`}
+  description={metaDescricao}
   image={sub.produtos[0]?.imagens[0]?.src}
   jsonLd={[breadcrumbLd(breadcrumbs), itemListLd(sub.produtos)]}
 >
