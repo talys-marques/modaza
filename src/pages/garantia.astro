@@ -1,0 +1,195 @@
+---
+import { url } from '../lib/url.mjs';
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Icon from '../components/Icon.astro';
+import { breadcrumbLd } from '../lib/seo.mjs';
+import { GARANTIA, GARANTIA_PAGINA } from '../data/conteudo.mjs';
+import { SITE } from '../config.mjs';
+
+// Also the old WordPress address (modaza.com.br/garantia/)
+const breadcrumbs = [
+  { label: 'Início', href: url('/') },
+  { label: GARANTIA_PAGINA.titulo, href: url('/garantia/') },
+];
+const { comoAcionar } = GARANTIA_PAGINA;
+---
+
+<Base title={GARANTIA_PAGINA.titulo} description={GARANTIA_PAGINA.descricao} jsonLd={[breadcrumbLd(breadcrumbs)]}>
+  <section class="page-head">
+    <div class="container page-head__inner">
+      <Breadcrumbs items={breadcrumbs} />
+      <h1>{GARANTIA_PAGINA.titulo}</h1>
+      <p class="lead">{GARANTIA_PAGINA.lead}</p>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container warranty">
+      {
+        GARANTIA.map((g) => (
+          <article class="warranty__item">
+            <h2>{g.linha}</h2>
+            <p class="warranty__products">{g.produtos}</p>
+            <p>{g.texto}</p>
+            {g.certificados.length > 0 && (
+              <ul class="certificates" aria-label={`Certificados de garantia: ${g.linha}`}>
+                {g.certificados.map((c) => (
+                  <li>
+                    <a href={c.url} target="_blank" rel="noopener">
+                      <Icon name="file-text" />
+                      <span>{c.titulo}</span>
+                      <span class="certificates__type">PDF</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="container claim">
+      <div class="section-head__text">
+        <span class="eyebrow">Assistência técnica</span>
+        <h2>{comoAcionar.titulo}</h2>
+      </div>
+      <ol class="claim__steps">
+        {comoAcionar.passos.map((passo) => <li>{passo}</li>)}
+      </ol>
+      <div class="claim__actions">
+        <a class="btn" href={`https://wa.me/${SITE.whatsapp.numero}`} target="_blank" rel="noopener"><Icon name="whatsapp" /> {SITE.whatsapp.exibicao}</a>
+        <a class="btn btn--ghost" href={`mailto:${SITE.email}`}><Icon name="mail" /> {SITE.email}</a>
+        <a class="btn btn--ghost" href={url('/atendimento-ao-cliente/#formulario')}>Enviar mensagem</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .warranty {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 1rem;
+    align-items: start;
+  }
+
+  .warranty__item {
+    display: grid;
+    align-content: start;
+    gap: 0.85rem;
+    padding: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .warranty__item h2 {
+    font-size: 1.375rem;
+  }
+
+  .warranty__products {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--accent-ink);
+  }
+
+  .warranty__item p:not(.warranty__products) {
+    color: var(--ink-2);
+  }
+
+  .certificates {
+    display: grid;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line-soft);
+  }
+
+  .certificates a {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--line-soft);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .certificates a:hover span:first-of-type {
+    text-decoration: underline;
+  }
+
+  .certificates svg {
+    width: 1.15rem;
+    flex: none;
+    color: var(--accent-ink);
+  }
+
+  .certificates span:first-of-type {
+    flex: 1;
+  }
+
+  .certificates__type {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--ink-3);
+  }
+
+  .claim {
+    display: grid;
+    gap: 2rem;
+    max-width: 56rem;
+  }
+
+  .claim h2 {
+    font-size: var(--step-3);
+  }
+
+  .claim__steps {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: passo;
+  }
+
+  .claim__steps li {
+    position: relative;
+    padding-left: 3rem;
+    color: var(--ink-2);
+    counter-increment: passo;
+  }
+
+  .claim__steps li::before {
+    content: counter(passo);
+    position: absolute;
+    left: 0;
+    top: -0.15rem;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--bg-deep);
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .claim__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  @media (max-width: 34rem) {
+    .claim__actions .btn {
+      width: 100%;
+    }
+  }
+</style>

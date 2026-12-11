@@ -43,11 +43,13 @@ Os CSVs usam `;` como separador e abrem direto no Excel em português.
 | `garantia` | Ex.: `60 meses sobre defeitos de fabricação` |
 | `link_compra` | Endereço `https://` da loja parceira. Vazio: o botão vira "Onde encontrar" |
 | `ativo` | `sim` ou `não` |
+| `lancamento` | Opcional. `sim` coloca o produto na seção "Lançamentos" da home (até 8, em ordem alfabética); vazio, não. A coluna pode nem existir: enquanto nenhum produto estiver marcado, a home mostra os destaques de `HOME.destaques` em `src/config.mjs` |
 
 ### Tarefas comuns
 
 - **Novo produto:** adicione a linha em `produtos.csv`, as linhas da ficha em `especificacoes.csv` e as fotos em `imagens/produtos/{sku}/`. As fotos podem ser JPG grandes: o build converte para WebP e redimensiona.
 - **Tirar do ar:** mude `ativo` para `não`.
+- **Marcar lançamentos:** se a coluna `lancamento` ainda não existir, acrescente `;lancamento` no fim da primeira linha de `produtos.csv`; depois escreva `sim` nessa coluna dos produtos novos. `npm run validar` mostra quantos estão marcados.
 - **Liberar um produto em análise:** corrija o dado indicado em `motivo`, apague a coluna `motivo` dessa linha e mova a linha para `produtos.csv`. Se trocou o slug, adicione o endereço antigo em `redirecionamentos.csv`.
 - **Trocar o endereço de um produto:** altere o `slug` e adicione `"/produtos/slug-antigo/;/produtos/slug-novo/"` em `redirecionamentos.csv`.
 
@@ -63,8 +65,11 @@ npm run validar
 
 | O quê | Onde |
 |---|---|
-| Contatos, revendas, fotos da home, destaques, analytics | `src/config.mjs` |
-| Catálogos em PDF, garantia e perguntas frequentes | `src/data/conteudo.mjs` |
+| Contatos, revendas, descrição do site, fotos da home, destaques, analytics | `src/config.mjs` |
+| Textos da home (abertura, faixa "Do teto ao chão", lançamentos, manifesto do Quem somos) | `HOME_TEXTOS` em `src/data/conteudo.mjs` |
+| Catálogos em PDF, página de garantia, chamadas das subcategorias e perguntas frequentes | `src/data/conteudo.mjs` |
+| Certificados de garantia (um PDF por linha de produto) | `public/arquivos/garantia/`, listados em `GARANTIA` |
+| Arte da faixa da home | `public/home/do-teto-ao-chao.webp` (provisória) |
 | Pesquisa de satisfação (NPS da Emarsys) | `src/data/nps-emarsys.html` |
 | Visual (cores, fontes, espaçamentos) | `src/styles/global.css`, seguindo o manual de marca em `design_book/` |
 | Logo, formas, frases e estampas da marca | `src/assets/marca/` (inline, via `Marca.astro` e `Forma.astro`) e `public/marca/` |
@@ -131,6 +136,10 @@ O envio é incremental: a action guarda `.ftp-deploy-sync-state.json` no servido
 - [ ] Confirmar o WhatsApp da KZA Decor (o do site antigo, `wa.me/5195134834`, não tem o código do país)
 - [ ] Revisar os 22 produtos de `dados/produtos-em-analise.csv`
 - [ ] Linha Proteger: não há produto publicado, por isso ela não aparece no site
+- [ ] Arte "Do teto ao chão" em alta: a atual é um print de 821×477 com o texto dentro. O ideal é a ilustração sem o texto (PNG/JPG com pelo menos 2400 px de largura), para o texto ser HTML e a faixa se ajustar no celular
+- [ ] Cliente indicar os produtos lançamento (coluna `lancamento`)
+- [ ] Certificado de garantia dos pisos laminados: o WordPress não tem
+- [ ] Fotos novas do hero (o cliente vai validar)
 
 ## Migração do WordPress (feita uma vez)
 

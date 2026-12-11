@@ -86,7 +86,6 @@ export function redirecionamentos() {
 
   add('/produtos-novo/', url('/produtos/'));
   add('/shop/', url('/produtos/'));
-  add('/garantia/', url('/atendimento-ao-cliente/#garantia'));
 
   for (const path of OLD_TAXONOMY_URLS) {
     if (live.has(url(path))) continue;
@@ -106,7 +105,7 @@ export function redirecionamentos() {
   }
 
   for (const c of catalogos) for (const old of c.legado) add(old, c.url);
-  for (const g of GARANTIA) if (g.certificado?.legado) add(g.certificado.legado, g.certificado.url);
+  for (const g of GARANTIA) for (const c of g.certificados) for (const old of c.legado) add(old, c.url);
 
   list.push(...readManual(errors));
   if (errors.length) throw new CatalogError(errors);

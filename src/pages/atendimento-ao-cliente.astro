@@ -6,7 +6,7 @@ import ContactForm from '../components/ContactForm.astro';
 import Faq from '../components/Faq.astro';
 import Icon from '../components/Icon.astro';
 import { breadcrumbLd, faqLd } from '../lib/seo.mjs';
-import { GARANTIA } from '../data/conteudo.mjs';
+import { GARANTIA_PAGINA } from '../data/conteudo.mjs';
 import { SITE } from '../config.mjs';
 
 const breadcrumbs = [
@@ -47,7 +47,7 @@ const breadcrumbs = [
           </span>
           <Icon name="arrow-up-right" class="channel__go" />
         </a>
-        <a class="channel" href="#garantia" data-pilar="construir">
+        <a class="channel" href={url('/garantia/')} data-pilar="construir">
           <span class="channel__icon"><Icon name="shield" /></span>
           <span>
             <strong>Garantia</strong>
@@ -65,35 +65,15 @@ const breadcrumbs = [
     </div>
   </section>
 
-  <section class="section section--white" id="garantia">
-    <div class="container">
-      <div class="section-head">
-        <div class="section-head__text">
-          <span class="eyebrow">Garantia</span>
-          <h2>Garantia contra defeitos de fabricação</h2>
-          <p>
-            O prazo de cada produto aparece na página dele e no verso da embalagem. Para acionar a garantia, leve o produto à loja onde
-            comprou, com a nota fiscal, um documento do titular da compra e um vídeo mostrando o defeito.
-          </p>
-        </div>
+  <!-- The warranty moved to /garantia/; the anchor stays for old links -->
+  <section class="section section--white section--tight" id="garantia">
+    <div class="container warranty-link">
+      <div class="section-head__text">
+        <span class="eyebrow">Garantia</span>
+        <h2>Prazos, condições e certificados</h2>
+        <p>{GARANTIA_PAGINA.lead}</p>
       </div>
-      <div class="warranty">
-        {
-          GARANTIA.map((g) => (
-            <article class="warranty__item">
-              <h3>{g.linha}</h3>
-              <p class="warranty__products">{g.produtos}</p>
-              <p>{g.texto}</p>
-              {g.certificado && (
-                <a class="link-arrow" href={g.certificado.url} target="_blank" rel="noopener">
-                  <Icon name="file-text" />
-                  {g.certificado.titulo}
-                </a>
-              )}
-            </article>
-          ))
-        }
-      </div>
+      <a class="btn" href={url('/garantia/')}><Icon name="shield" /> Ver a página de garantia</a>
     </div>
   </section>
 
@@ -187,39 +167,12 @@ const breadcrumbs = [
     margin-bottom: 1rem;
   }
 
-  .warranty {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-    gap: 1rem;
-  }
-
-  .warranty__item {
-    display: grid;
-    align-content: start;
-    gap: 0.85rem;
-    padding: 1.75rem;
-    border: 1px solid var(--line-soft);
-    border-radius: var(--radius);
-    background: var(--bg);
-  }
-
-  .warranty__item h3 {
-    font-size: 1.25rem;
-  }
-
-  .warranty__products {
-    font-size: 0.875rem;
-    font-weight: 600;
-    color: var(--accent-ink);
-  }
-
-  .warranty__item p:not(.warranty__products) {
-    color: var(--ink-2);
-  }
-
-  .warranty__item .link-arrow {
-    justify-self: start;
-    margin-top: 0.5rem;
+  .warranty-link {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1.5rem;
   }
 
   .faq-wrap {

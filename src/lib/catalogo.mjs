@@ -86,6 +86,9 @@ function load() {
     if (!subcategorias.length) fail('subcategoria vazia');
     const ativo = searchable(v.ativo);
     if (!['sim', 'nao'].includes(ativo)) fail(`ativo deve ser "sim" ou "não" (está "${v.ativo}")`);
+    // Optional column: "sim" lists the product under "Lançamentos" on the home page
+    const lancamento = searchable(v.lancamento ?? '');
+    if (!['', 'sim'].includes(lancamento)) fail(`lancamento deve ser "sim" ou ficar vazio (está "${v.lancamento}")`);
     if (v.link_compra && !/^https:\/\/[^\s]+$/.test(v.link_compra)) fail(`link_compra "${v.link_compra}" não é uma URL https válida`);
     const imagens = (manifest[v.sku] ?? []).map((img) => imageUrls(v.sku, img));
     if (ativo === 'sim' && !imagens.length) fail(`nenhuma foto em imagens/produtos/${v.sku}/`);
@@ -103,6 +106,7 @@ function load() {
       descricao: v.descricao,
       garantia: v.garantia,
       linkCompra: v.link_compra,
+      lancamento: lancamento === 'sim',
       imagens,
       especificacoes: [],
       busca: searchable([v.nome, v.sku, v.categoria, v.subcategoria.replace(/\|/g, ' '), v.tags.replace(/\|/g, ' ')].join(' ')),
@@ -181,6 +185,7 @@ function load() {
     hero,
     catalogos,
     destaques,
+    lancamentos: produtos.filter((p) => p.lancamento),
     porSku: bySku,
     porSlug: new Map(produtos.map((p) => [p.slug, p])),
   };

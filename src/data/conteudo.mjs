@@ -1,4 +1,4 @@
-// Editorial content that is not product data: catalogs, warranty and FAQ.
+// Editorial content that is not product data: home texts, catalogs, warranty and FAQ.
 import { ARQUIVOS_URL } from '../config.mjs';
 import { url } from '../lib/url.mjs';
 
@@ -54,27 +54,91 @@ export const CATALOGOS = [
   },
 ].map((c) => ({ ...c, url: `${ARQUIVOS_URL}/catalogos/${c.arquivo}` }));
 
+// Home page texts. Hero photos and the manual highlights list stay in config.mjs (HOME)
+export const HOME_TEXTOS = {
+  hero: {
+    chamada: 'Construir · Decorar · Iluminar',
+    titulo: 'Produtos de qualidade, design sofisticado e acabamento que valorizam cada espaço.',
+    lead: 'Pisos, revestimentos, metais e louças para quem constrói com cuidado em cada detalhe.',
+  },
+  // Full-width band under the hero. Temporary art: a 821×477 screenshot with the text baked in.
+  // To swap it, replace the file (or point `imagem` to the new one) and adjust `fundo` to its background color.
+  faixa: {
+    imagem: url('/home/do-teto-ao-chao.webp'),
+    largura: 821,
+    altura: 477,
+    alt: 'Do teto ao chão, Modaza: ilustração de uma casa em corte, com piscina, deck, cozinha, sala, quarto e banheiro mobiliados.',
+    fundo: '#3c3c3c',
+  },
+  // Used while no product has lancamento = sim in dados/produtos.csv
+  destaques: { chamada: 'Destaques', titulo: 'Escolhas para inspirar o seu projeto' },
+  lancamentos: { chamada: 'Lançamentos', titulo: 'Novidades Modaza para o seu projeto' },
+  quemSomos: {
+    chamada: 'Quem somos',
+    titulo: 'Fazer parte da sua vida é o nosso propósito.',
+    manifesto: [
+      'A Modaza nasceu da convicção de que sofisticação e acessibilidade podem, e devem, coexistir. Acreditamos que todo espaço merece produtos com design refinado, acabamento superior e funcionalidade de verdade, independentemente do tamanho do orçamento. Por isso, acompanhamos de perto as tendências e as inovações do setor, para levar o que há de melhor a cada projeto.',
+      'Acreditamos também que um espaço é muito mais do que paredes e pisos: é onde a vida acontece. Cada produto Modaza é uma expressão do cuidado investido na construção de um ambiente, capaz de evocar sensações de aconchego e pertencimento. Por isso, pensamos no conforto e no bem-estar de quem vive, trabalha ou simplesmente passa por ele.',
+      'Para nós, sustentabilidade não é tendência, é escolha. Desenvolvemos produtos que economizam água, feitos com matérias-primas mais responsáveis e processos que reduzem o impacto, porque cuidar do ambiente começa pelo material que você escolhe para ele.',
+      'E porque cuidar também é pensar no amanhã, nossos produtos passam por rigorosos testes de qualidade. Quando um produto é feito para durar, ele não precisa ser substituído. Menos descarte, mais valor real.',
+    ],
+    fecho: 'É qualidade que você comprova com o tempo. É responsabilidade que dura.',
+    assinatura: 'Modaza, faz parte da sua vida.',
+  },
+};
+
+// Warranty page (/garantia/). Each line has its own PDF in public/arquivos/garantia/;
+// `legado` lists the old WordPress paths, redirected to the current file.
+export const GARANTIA_PAGINA = {
+  titulo: 'Garantia',
+  lead: 'Todos os produtos Modaza têm garantia contra defeitos de fabricação. Veja as condições de cada linha e baixe o certificado.',
+  descricao: 'Prazos, condições e certificados de garantia dos produtos Modaza: revestimentos, metais, louças sanitárias e iluminação.',
+  comoAcionar: {
+    titulo: 'Como acionar a garantia',
+    passos: [
+      'Confira o prazo na página do produto ou no verso da embalagem.',
+      'Leve o produto à loja onde ele foi comprado, com a nota ou cupom fiscal, um documento do titular da compra e um vídeo mostrando o defeito.',
+      'Se a compra foi on-line, procure a loja física mais próxima do parceiro ou escreva para o nosso atendimento.',
+      'A assistência técnica autorizada tem até 30 dias corridos, a partir do recebimento do produto, para resolver.',
+    ],
+  },
+};
+
+const certificado = (titulo, arquivo, legado) => ({ titulo, url: url(`/arquivos/garantia/${arquivo}`), legado });
+
 export const GARANTIA = [
   {
     linha: 'Revestimentos',
     produtos: 'Decks, porcelanatos, painéis ripados, rodapés, pisos vinílicos e tijolos de vidro',
     texto:
       'Os revestimentos Modaza são projetados com foco em estética, funcionalidade e durabilidade, seguindo padrões avançados de qualidade. Todos têm garantia contra defeitos de fabricação a partir da data da compra, comprovada pela nota fiscal.',
-    certificado: null,
+    certificados: [
+      certificado('Porcelanatos', 'politica-de-garantia-porcelanatos.pdf', ['/wp-content/uploads/2024/09/Politica-de-Garantia-Porcelanatos.pdf', '/wp-content/uploads/2024/05/Certificados-de-Garantia-Manual-Porcelanatos-Modaza.pdf']),
+      certificado('Pisos vinílicos', 'politica-de-garantia-pisos-vinilicos.pdf', ['/wp-content/uploads/2024/09/Politica-de-Garantia-Pisos-Vinilicos.pdf', '/wp-content/uploads/2024/05/Certificado-de-Garantia-Pisos-Vinilicos-Modaza.pdf']),
+      certificado('Painéis ripados', 'politica-de-garantia-paineis-ripados.pdf', ['/wp-content/uploads/2024/09/Politica-de-Garantia-Paineis-Ripados.pdf', '/wp-content/uploads/2024/05/Certificado-de-Garantia-Paineis-Ripados-Modaza.pdf']),
+      certificado('Decks', 'politica-de-garantia-decks.pdf', ['/wp-content/uploads/2024/09/Politica-de-Garantia-Deck.pdf', '/wp-content/uploads/2024/05/Certificado-de-Garantia-Decks-Modaza.pdf']),
+      certificado('Rodapés', 'politica-de-garantia-rodapes.pdf', ['/wp-content/uploads/2024/09/Politica-de-Garantia-Rodapes.pdf', '/wp-content/uploads/2024/05/Certificado-de-Garantia-Rodapes-Modaza.pdf']),
+      certificado('Tijolos de vidro', 'politica-de-garantia-tijolos-de-vidro.pdf', ['/wp-content/uploads/2024/09/Politica-de-Garantia-Tijolos-de-Vidro.pdf', '/wp-content/uploads/2024/05/Certificado-de-Garantia-Tijolo-de-Vidro-Modaza.pdf']),
+    ],
   },
   {
     linha: 'Metais e louças sanitárias',
     produtos: 'Torneiras, duchas, acessórios de banheiro, cubas e vasos sanitários',
     texto:
       'Os metais e louças Modaza são pensados para a experiência de uso, com tecnologia e qualidade. Têm garantia de 5 anos contra defeitos de fabricação a partir da data da compra, comprovada pela nota fiscal.',
-    certificado: { titulo: 'Certificado de garantia — Metais', url: url('/arquivos/garantia/certificado-de-garantia-metais.pdf'), legado: '/wp-content/uploads/2023/04/Certificado-De-Garantia-Modaza-Metais.pdf' },
+    certificados: [
+      certificado('Metais', 'politica-de-garantia-metais.pdf', ['/wp-content/uploads/2024/09/Politica-de-Garantia-Metais.pdf', '/wp-content/uploads/2023/04/Certificado-De-Garantia-Modaza-Metais.pdf']),
+      certificado('Louças sanitárias', 'politica-de-garantia-loucas-sanitarias.pdf', ['/wp-content/uploads/2024/09/Politica-de-Garantia-Loucas-Sanitarias.pdf']),
+    ],
   },
   {
     linha: 'Iluminação',
     produtos: 'Pendentes, plafons, painéis de LED, spots, arandelas e refletores',
     texto:
       'Os produtos de iluminação Modaza são projetados com foco em estética, funcionalidade e durabilidade. Têm garantia contra defeitos de fabricação a partir da data da compra, comprovada pela nota fiscal.',
-    certificado: { titulo: 'Política de garantia — Iluminação', url: url('/arquivos/garantia/politica-de-garantia-iluminacao.pdf'), legado: '/wp-content/uploads/2024/09/Politica-de-Garantia-Iluminacao.pdf' },
+    certificados: [
+      certificado('Iluminação', 'politica-de-garantia-iluminacao.pdf', ['/wp-content/uploads/2024/09/Politica-de-Garantia-Iluminacao.pdf']),
+    ],
   },
 ];
 
@@ -114,7 +178,7 @@ export const FAQ = [
   {
     pergunta: 'Qual é o prazo de garantia e como sei se meu produto está coberto?',
     resposta:
-      'O prazo aparece na página de cada produto e no verso da embalagem. Os critérios de cada linha estão na seção de garantia do Atendimento ao Cliente.',
+      'O prazo aparece na página de cada produto e no verso da embalagem. As condições e os certificados de cada linha estão na página “Garantia”.',
   },
   {
     pergunta: 'Como acionar a garantia ou a assistência técnica?',

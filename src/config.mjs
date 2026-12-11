@@ -10,8 +10,7 @@ export const SITE = {
   url: (ORIGEM + url('/')).replace(/\/$/, ''),
   producao: ORIGEM === PRODUCAO_URL,
   titulo: 'Modaza | Revestimentos, Metais, Louças Sanitárias e Iluminação',
-  descricao:
-    'Soluções para construir ambientes com produtos de qualidade, design sofisticado e acabamentos que valorizam cada espaço.',
+  descricao: 'Produtos para construir, decorar e iluminar ambientes com design, qualidade e acabamento superior.',
   empresa: 'Global Distribuição de Bens de Consumo Ltda',
   endereco: 'BR 116, km 223,5, nº 7350 · Dois Irmãos – RS · CEP 93950-000',
   email: 'contato@modaza.com.br',
