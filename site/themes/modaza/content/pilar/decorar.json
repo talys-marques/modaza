@@ -1,0 +1,27 @@
+{
+    "title": "Decorar",
+    "slug": "decorar",
+    "status": "published",
+    "fields": {
+        "resumo": "Metais, cubas e louças que trazem personalidade e tendência para cada espaço.",
+        "capa": "/uploads/produtos/100023404/4.webp",
+        "subcategorias": [
+            {
+                "nome": "Torneira",
+                "texto": "Torneiras que se destacam pela qualidade, pela resistência e pela beleza, na cozinha e no banheiro."
+            },
+            {
+                "nome": "Ducha Fria",
+                "texto": "Duchas com a qualidade e a resistência dos metais Modaza, para o dia a dia do banheiro."
+            },
+            {
+                "nome": "Cubas de Cerâmica",
+                "texto": "Cubas de apoio e lavatórios de cerâmica, em formatos redondos, quadrados e retangulares, que dão personalidade à bancada."
+            },
+            {
+                "nome": "Vaso Sanitário",
+                "texto": "Vasos sanitários econômicos e fáceis de instalar, que trazem conforto e funcionalidade ao banheiro."
+            }
+        ]
+    }
+}

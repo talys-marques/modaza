@@ -1,0 +1,52 @@
+{
+    "title": "Catálogos",
+    "slug": "catalogos",
+    "seo_description": "Baixe os catálogos Modaza em PDF: porcelanatos, painéis, decks e rodapés, pisos vinílicos, louças sanitárias, metais e iluminação.",
+    "fields": {
+        "lead": "Confira os catálogos completos das linhas Modaza, com fotos, medidas e especificações técnicas.",
+        "itens": [
+            {
+                "titulo": "Porcelanatos",
+                "ano": "2026",
+                "arquivo": "/arquivos/catalogos/MODAZA_Catalogo-Porcelanatos_2026.pdf",
+                "tamanho": "44,9 MB",
+                "capa": "/uploads/produtos/100018733/2.webp"
+            },
+            {
+                "titulo": "Painéis, decks e rodapés",
+                "ano": "2026",
+                "arquivo": "/arquivos/catalogos/MODAZA_Catalogo-PaineisDecksRodapes_2026_V3-1.pdf",
+                "tamanho": "53,5 MB",
+                "capa": "/uploads/produtos/100019112/1.webp"
+            },
+            {
+                "titulo": "Pisos vinílicos e laminados",
+                "ano": "2025",
+                "arquivo": "/arquivos/catalogos/MODAZA_Catalogo-PisosVinilicos_web2025.pdf",
+                "tamanho": "46,6 MB",
+                "capa": "/uploads/produtos/100018173/2.webp"
+            },
+            {
+                "titulo": "Louças sanitárias",
+                "ano": "2026",
+                "arquivo": "/arquivos/catalogos/MODAZA_Catalogo-LoucasSanitarias-2026-4.pdf",
+                "tamanho": "25,8 MB",
+                "capa": "/uploads/produtos/100023404/4.webp"
+            },
+            {
+                "titulo": "Metais",
+                "ano": "2024",
+                "arquivo": "/arquivos/catalogos/MODAZA_Catalogo-Metais_web-1.pdf",
+                "tamanho": "48,5 MB",
+                "capa": "/uploads/produtos/100026134/3.webp"
+            },
+            {
+                "titulo": "Iluminação",
+                "ano": "2026",
+                "arquivo": "/arquivos/catalogos/MODAZA_Catalogo-Iluminacao_2026-1.pdf",
+                "tamanho": "58,1 MB",
+                "capa": "/uploads/produtos/100029947/5.webp"
+            }
+        ]
+    }
+}

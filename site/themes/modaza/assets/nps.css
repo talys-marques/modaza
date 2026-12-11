@@ -1,0 +1,372 @@
+/*
+ * Pesquisa de satisfação (NPS da Emarsys), só na página do modelo "satisfacao".
+ * Vinda do site antigo como está; as variáveis ficam presas ao #npsModazaWidget.
+ */
+#npsModazaWidget{
+--coral: #F2896B;
+--coral-dark: #E06F4E;
+--dark: #333335;
+--gray-bg: #F4F3EF;
+--text-dark: #1B2733;
+--line: #D9DEE3;
+}
+#npsModazaWidget{
+margin: 0;
+padding: 0;
+background: var(--gray-bg);
+font-family: 'Segoe UI', Roboto, Arial, Helvetica, sans-serif;
+color: var(--text-dark) !important;
+width: 100%;
+max-width: 100%;
+overflow-x: hidden;
+}
+/* Blindagem contra CSS de tema/página-construtora (Elementor, WordPress etc.):
+garante que os textos do widget não herdem cor de fora, deixando-os ilegíveis. */
+#npsModazaWidget p,
+#npsModazaWidget span,
+#npsModazaWidget label,
+#npsModazaWidget h3,
+#npsModazaWidget textarea,
+#npsModazaWidget input{
+color: var(--text-dark) !important;
+}
+#npsModazaWidget img{
+height: auto;
+}
+#npsModazaWidget a{ color: inherit; }
+.nps-modaza-hidden{ display: none !important; }
+/* ===================== ESTADOS DE PÁGINA (loading / acesso negado) ===================== */
+.nps-modaza-state{
+min-height: 60vh;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+text-align: center;
+padding: 40px 24px;
+max-width: 560px;
+margin: 0 auto;
+}
+.nps-modaza-state h3{
+margin: 0 0 10px;
+font-size: 20px;
+}
+.nps-modaza-state p{
+margin: 0;
+font-size: 15px;
+line-height: 1.5;
+color: var(--text-dark);
+}
+.nps-modaza-loading h3{ color: var(--coral); }
+.nps-modaza-access-denied-box{
+background-color: #FCEAEC;
+border: 1.5px solid #E4A0A8;
+border-radius: 10px;
+padding: 26px 32px;
+max-width: 560px;
+margin: 0 auto;
+text-align: center;
+}
+.nps-modaza-access-denied-title{
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 8px;
+margin: 0 0 12px;
+}
+.nps-modaza-access-denied-title svg{
+width: 20px;
+height: 20px;
+flex: 0 0 auto;
+}
+.nps-modaza-access-denied-title span{
+color: #9E1B2E;
+font-size: 18px;
+font-weight: 700;
+}
+.nps-modaza-access-denied-box p{
+margin: 0;
+color: #6E2430;
+font-size: 14px;
+line-height: 1.55;
+}
+.nps-modaza-auto-submitted{
+background-color: #E8F5E8;
+border: 2px solid #4CAF50;
+border-radius: 10px;
+padding: 20px 22px;
+margin: 0 0 8px;
+text-align: center;
+}
+.nps-modaza-auto-submitted p{ margin: 0; color: #2E7D32; font-size: 15px; line-height: 1.5; }
+.nps-modaza-auto-submitted-sub{ margin-top: 8px !important; font-size: 13.5px !important; color: #3d6b40 !important; }
+.nps-modaza-score-badge{
+display: inline-flex;
+align-items: center;
+justify-content: center;
+min-width: 28px;
+height: 28px;
+padding: 0 6px;
+border-radius: 50%;
+background: #2E8B3D;
+color: #fff;
+font-weight: 700;
+font-size: 14px;
+vertical-align: middle;
+margin: 0 2px;
+}
+.nps-modaza-final-thankyou{
+background-color: #E8F5E8;
+border: 2px solid #4CAF50;
+border-radius: 10px;
+padding: 18px 20px;
+margin: 10px 0 0;
+text-align: center;
+}
+.nps-modaza-final-thankyou p{ margin: 0; color: #2E7D32; font-size: 15px; line-height: 1.5; }
+/* ===================== HERO / DARK SECTION ===================== */
+.nps-modaza-hero-wrap{
+position: relative;
+}
+.nps-modaza-hero{
+position: relative;
+width: 100%;
+background: var(--dark);
+overflow: hidden;
+}
+.nps-modaza-hero-inner{
+position: relative;
+width: 100%;
+margin: 0 auto;
+padding: 40px 40px;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+#npsModazaWidget .nps-modaza-hero-banner{
+display: block !important;
+width: 100% !important;
+max-width: 420px !important;
+height: auto !important;
+margin: 0 auto !important;
+}
+/* ===================== FORM / GRAY SECTION ===================== */
+.nps-modaza-content-wrap{
+width: 100%;
+margin: 0 auto;
+padding: 44px 40px 64px;
+}
+form.nps-modaza-survey{
+max-width: 720px;
+margin: 0 auto;
+}
+.nps-modaza-question-block{
+padding: 30px 0;
+border-bottom: 1px solid var(--line);
+}
+.nps-modaza-question-block:first-child{
+padding-top: 4px;
+}
+.nps-modaza-question-block:last-of-type{
+border-bottom: none;
+}
+.nps-modaza-question-title{
+font-size: 17px;
+font-weight: 700;
+color: var(--text-dark);
+margin: 0 0 20px;
+line-height: 1.4;
+}
+/* --- Emoji rating rows --- */
+.nps-modaza-emoji-row{
+display: flex;
+gap: 22px;
+flex-wrap: nowrap;
+}
+.nps-modaza-emoji-item{
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 10px;
+flex: 1 1 0;
+min-width: 0;
+}
+.nps-modaza-emoji-circle{
+width: 58px;
+height: 58px;
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+cursor: pointer;
+transition: transform .15s ease;
+}
+.nps-modaza-emoji-circle svg{ width: 60%; height: 60%; }
+.nps-modaza-emoji-label{
+display: flex;
+align-items: center;
+gap: 6px;
+font-size: 13px;
+color: var(--text-dark);
+cursor: pointer;
+white-space: nowrap;
+}
+.nps-modaza-emoji-label input{
+width: 15px;
+height: 15px;
+accent-color: var(--coral);
+cursor: pointer;
+margin: 0;
+flex: 0 0 auto;
+}
+.nps-modaza-emoji-item input:checked ~ .nps-modaza-emoji-circle,
+.nps-modaza-emoji-item label:has(input:checked) .nps-modaza-emoji-circle{
+transform: scale(1.1);
+}
+/* --- Thumbs Sim/Não --- */
+.nps-modaza-thumb-row{
+display: flex;
+gap: 40px;
+}
+.nps-modaza-thumb-item{
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 10px;
+}
+.nps-modaza-thumb-circle{
+width: 58px;
+height: 58px;
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+cursor: pointer;
+transition: transform .15s ease;
+}
+.nps-modaza-thumb-circle svg{ width: 50%; height: 50%; }
+.nps-modaza-thumb-item input:checked ~ .nps-modaza-thumb-circle{ transform: scale(1.1); }
+.nps-modaza-thumb-label{
+display: flex;
+align-items: center;
+gap: 6px;
+font-size: 13px;
+cursor: pointer;
+}
+.nps-modaza-thumb-label input{
+width: 15px;
+height: 15px;
+accent-color: var(--coral);
+margin: 0;
+}
+/* --- Lista de opções (radio) --- */
+.nps-modaza-radio-list{
+display: flex;
+flex-direction: column;
+gap: 14px;
+}
+.nps-modaza-radio-option{
+display: flex;
+align-items: center;
+gap: 12px;
+font-size: 15px;
+line-height: 1.4;
+color: var(--text-dark);
+cursor: pointer;
+}
+.nps-modaza-radio-option input{
+width: 18px;
+height: 18px;
+accent-color: var(--coral);
+cursor: pointer;
+margin: 0;
+flex: 0 0 auto;
+}
+/* --- Textarea --- */
+textarea.nps-modaza-textarea{
+width: 100%;
+min-height: 150px;
+border: 1px solid var(--line);
+border-radius: 8px;
+background: #fff;
+padding: 14px 16px;
+font-family: inherit;
+font-size: 14px;
+color: var(--text-dark);
+resize: vertical;
+}
+textarea.nps-modaza-textarea:focus{
+outline: none;
+border-color: var(--coral);
+}
+/* --- Submit --- */
+.nps-modaza-submit-row{
+padding-top: 34px;
+padding-bottom: 40px;
+display: flex;
+justify-content: center;
+}
+#npsModazaWidget button.nps-modaza-submit-btn{
+background: var(--coral) !important;
+color: #fff !important;
+border: none;
+border-radius: 8px;
+font-size: 16px;
+font-weight: 700;
+padding: 15px 56px;
+cursor: pointer;
+transition: background .15s ease;
+width: 100%;
+max-width: 320px;
+}
+#npsModazaWidget button.nps-modaza-submit-btn:hover{
+background: var(--coral-dark) !important;
+}
+button.nps-modaza-submit-btn:disabled{
+cursor: not-allowed;
+opacity: .8;
+}
+button.nps-modaza-submit-btn.sending{ background: #d4a853; }
+button.nps-modaza-submit-btn.sent{ background: #4CAF50; }
+/* ===================== RESPONSIVE ===================== */
+/* --- Lista de checkboxes (características) --- */
+.nps-modaza-checkbox-list{
+display: flex;
+flex-direction: column;
+gap: 14px;
+}
+.nps-modaza-checkbox-option{
+display: flex;
+align-items: center;
+gap: 12px;
+font-size: 15px;
+line-height: 1.4;
+color: var(--text-dark);
+cursor: pointer;
+}
+.nps-modaza-checkbox-option input{
+width: 18px;
+height: 18px;
+accent-color: var(--coral);
+cursor: pointer;
+margin: 0;
+flex: 0 0 auto;
+}
+.nps-modaza-question-hint{
+margin: -12px 0 18px;
+font-size: 13px;
+color: #6B7684;
+}
+@media (max-width: 720px){
+.nps-modaza-hero-inner{
+padding: 28px 24px;
+}
+#npsModazaWidget .nps-modaza-hero-banner{ max-width: 260px !important; }
+.nps-modaza-content-wrap{ padding: 32px 20px 48px; }
+.nps-modaza-emoji-row{ gap: 6px; flex-wrap: nowrap; justify-content: space-between; }
+.nps-modaza-emoji-item{ flex: 1 1 0; min-width: 0; }
+.nps-modaza-emoji-circle{ width: 36px; height: 36px; }
+.nps-modaza-emoji-label{ font-size: 9px; flex-direction: column; gap: 3px; white-space: normal; text-align: center; }
+.nps-modaza-thumb-row{ gap: 24px; justify-content: flex-start; width: 100%; }
+}
+#npsModazaWidget{ font-family: var(--font); }

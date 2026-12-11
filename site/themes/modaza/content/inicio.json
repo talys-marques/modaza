@@ -1,0 +1,80 @@
+{
+    "title": "Início",
+    "slug": "inicio",
+    "home": true,
+    "seo_description": "Produtos para construir, decorar e iluminar ambientes com design, qualidade e acabamento superior.",
+    "fields": {
+        "hero": {
+            "chamada": "Construir · Decorar · Iluminar",
+            "titulo": "Produtos de qualidade, design sofisticado e acabamento que valorizam cada espaço.",
+            "texto": "Pisos, revestimentos, metais e louças para quem constrói com cuidado em cada detalhe.",
+            "botao": {
+                "text": "Conhecer os produtos",
+                "link": "/produtos/"
+            },
+            "botao2": {
+                "text": "Onde encontrar",
+                "link": "/#ondeencontrar"
+            },
+            "fotos": [
+                {
+                    "imagem": "/uploads/produtos/100030032/1.webp",
+                    "alt": "Cozinha com pendentes Modaza sobre a bancada"
+                },
+                {
+                    "imagem": "/uploads/produtos/100023223/3.webp",
+                    "alt": "Cuba de apoio preta Modaza em bancada escura"
+                },
+                {
+                    "imagem": "/uploads/produtos/100019146/2.webp",
+                    "alt": "Deck Modaza ao redor de piscina"
+                }
+            ]
+        },
+        "faixa": {
+            "imagem": "/assets/img/home/do-teto-ao-chao.webp",
+            "alt": "Do teto ao chão, Modaza: ilustração de uma casa em corte, com piscina, deck, cozinha, sala, quarto e banheiro mobiliados.",
+            "fundo": "#3c3c3c"
+        },
+        "linhas": {
+            "chamada": "Nossos produtos",
+            "titulo": "Para cada ambiente, um produto Modaza para compor."
+        },
+        "destaques": {
+            "chamada": "Destaques",
+            "titulo": "Escolhas para inspirar o seu projeto",
+            "skus": "100030032, 100018733, 100023223, 100026134, 100029923, 100018230, 100023404, 100030121"
+        },
+        "lancamentos": {
+            "chamada": "Lançamentos",
+            "titulo": "Novidades Modaza para o seu projeto"
+        },
+        "quem_somos": {
+            "chamada": "Quem somos",
+            "titulo": "Fazer parte da sua vida é o nosso propósito.",
+            "texto": "<p>A Modaza nasceu da convicção de que sofisticação e acessibilidade podem, e devem, coexistir. Acreditamos que todo espaço merece produtos com design refinado, acabamento superior e funcionalidade de verdade, independentemente do tamanho do orçamento. Por isso, acompanhamos de perto as tendências e as inovações do setor, para levar o que há de melhor a cada projeto.</p><p>Acreditamos também que um espaço é muito mais do que paredes e pisos: é onde a vida acontece. Cada produto Modaza é uma expressão do cuidado investido na construção de um ambiente, capaz de evocar sensações de aconchego e pertencimento. Por isso, pensamos no conforto e no bem-estar de quem vive, trabalha ou simplesmente passa por ele.</p><p>Para nós, sustentabilidade não é tendência, é escolha. Desenvolvemos produtos que economizam água, feitos com matérias-primas mais responsáveis e processos que reduzem o impacto, porque cuidar do ambiente começa pelo material que você escolhe para ele.</p><p>E porque cuidar também é pensar no amanhã, nossos produtos passam por rigorosos testes de qualidade. Quando um produto é feito para durar, ele não precisa ser substituído. Menos descarte, mais valor real.</p>",
+            "fecho": "É qualidade que você comprova com o tempo. É responsabilidade que dura.",
+            "assinatura": "Modaza, faz parte da sua vida."
+        },
+        "catalogos": {
+            "chamada": "Catálogos",
+            "titulo": "Todas as linhas em detalhes",
+            "texto": "Baixe os catálogos completos, com fotos, medidas e especificações de cada produto."
+        },
+        "onde_encontrar": {
+            "chamada": "Onde encontrar",
+            "titulo": "Compre Modaza em lojas e revendas autorizadas",
+            "texto": "O site da Modaza é um catálogo. Na hora da compra, você é atendido por um parceiro de confiança."
+        },
+        "faq": {
+            "chamada": "Perguntas frequentes",
+            "titulo": "Dúvidas?",
+            "texto": "Veja as respostas mais procuradas. Se não encontrar o que precisa, fale com o nosso atendimento."
+        },
+        "contato": {
+            "chamada": "Contato",
+            "titulo": "Precisa de ajuda com um produto ou com a garantia?",
+            "texto": ""
+        }
+    }
+}

@@ -1,0 +1,167 @@
+{
+    "title": "Contatos, revendas e rodapé",
+    "fields": {
+        "menu": [
+            {
+                "texto": "Catálogos",
+                "link": "/catalogos/"
+            },
+            {
+                "texto": "Onde encontrar",
+                "link": "/#ondeencontrar"
+            },
+            {
+                "texto": "Garantia",
+                "link": "/garantia/"
+            },
+            {
+                "texto": "Atendimento",
+                "link": "/atendimento-ao-cliente/"
+            }
+        ],
+        "contato": {
+            "email": "contato@modaza.com.br",
+            "whatsapp": "(51) 99501-6168",
+            "empresa": "Global Distribuição de Bens de Consumo Ltda",
+            "endereco": "BR 116, km 223,5, nº 7350 · Dois Irmãos – RS · CEP 93950-000"
+        },
+        "revendas": [
+            {
+                "nome": "taQi",
+                "logo": "/assets/img/revendas/taqi.webp",
+                "tipo": "Lojas físicas e on-line",
+                "link": "https://www.taqi.com.br/nossas-lojas",
+                "acao": "Ver lojas"
+            },
+            {
+                "nome": "Ponto Casa Acabamentos",
+                "logo": "/assets/img/revendas/ponto-casa.webp",
+                "tipo": "Revenda autorizada",
+                "link": "https://wa.me/message/WX64WGTFYQ6MG1",
+                "acao": "Chamar no WhatsApp"
+            },
+            {
+                "nome": "Madeireira Presidente",
+                "logo": "/assets/img/revendas/madeireira-presidente.webp",
+                "tipo": "Revenda autorizada",
+                "link": "https://wa.me/5551980258694",
+                "acao": "Chamar no WhatsApp"
+            },
+            {
+                "nome": "KZA Decor",
+                "logo": "/assets/img/revendas/kza-decor.webp",
+                "tipo": "Revenda autorizada",
+                "link": "",
+                "acao": "Chamar no WhatsApp"
+            }
+        ],
+        "faq": [
+            {
+                "pergunta": "A Modaza é de que país?",
+                "resposta": "A Modaza é uma marca brasileira, desenvolvida no Rio Grande do Sul.",
+                "home": "sim"
+            },
+            {
+                "pergunta": "A marca Modaza é confiável?",
+                "resposta": "Sim. A Modaza tem uma equipe dedicada a melhorar continuamente a qualidade e a tecnologia dos produtos, com foco no conforto, no bem-estar e na segurança de quem os usa. Todos os produtos têm garantia contra defeitos de fabricação e são vendidos por lojas e revendas autorizadas.",
+                "home": "sim"
+            },
+            {
+                "pergunta": "Quais produtos a Modaza tem?",
+                "resposta": "Produtos para construção, reforma e decoração, nas linhas Construir (porcelanatos, pisos vinílicos e laminados, painéis ripados, decks, rodapés e tijolos de vidro), Decorar (torneiras, duchas, acessórios de banheiro, cubas e vasos sanitários) e Iluminar (pendentes, plafons, painéis de LED, spots, arandelas e refletores). Veja todos em “Produtos”.",
+                "home": "sim"
+            },
+            {
+                "pergunta": "Consigo comprar os produtos Modaza em loja física?",
+                "resposta": "Sim. Os produtos Modaza são vendidos em lojas e revendas autorizadas. Veja a mais próxima em “Onde encontrar”.",
+                "home": "sim"
+            },
+            {
+                "pergunta": "Por que sou direcionado para outro site na hora da compra?",
+                "resposta": "O site da Modaza é um catálogo: aqui você conhece os produtos e, quando quiser comprar, é levado ao site de um parceiro autorizado.",
+                "home": "sim"
+            },
+            {
+                "pergunta": "Esses sites são confiáveis?",
+                "resposta": "Sim. Todos os parceiros são autorizados a vender produtos Modaza e usam conexão segura (certificado SSL).",
+                "home": "sim"
+            },
+            {
+                "pergunta": "Como instalar os produtos Modaza?",
+                "resposta": "Cada embalagem traz um manual com as orientações de instalação. Recomendamos que a instalação seja feita por um profissional especializado.",
+                "home": "sim"
+            },
+            {
+                "pergunta": "Qual é o prazo de garantia e como sei se meu produto está coberto?",
+                "resposta": "O prazo aparece na página de cada produto e no verso da embalagem. As condições e os certificados de cada linha estão na página “Garantia”.",
+                "home": "sim"
+            },
+            {
+                "pergunta": "Como acionar a garantia ou a assistência técnica?",
+                "resposta": "Leve o produto à loja onde ele foi comprado, com um vídeo mostrando o defeito, um documento do titular da compra e a nota ou cupom fiscal. Se a compra foi on-line, procure a loja física mais próxima do parceiro ou escreva para contato@modaza.com.br. A assistência técnica autorizada tem até 30 dias corridos, a partir do recebimento do produto, para resolver.",
+                "home": "sim"
+            }
+        ],
+        "formulario": {
+            "tipos": "Dúvida\nReclamação\nSugestão\nAssistência técnica\nQuero ser uma assistência técnica autorizada\nQuero ser um distribuidor/representante",
+            "emarsys_form": "",
+            "emarsys_campos": "inp_1, inp_3, , , "
+        },
+        "rodape": {
+            "frase": "Faz parte da sua vida",
+            "texto": "Produtos para construir, decorar e iluminar ambientes com design, qualidade e acabamento superior.",
+            "colunas": [
+                {
+                    "titulo": "Produtos",
+                    "linhas": "sim",
+                    "links": [
+                        {
+                            "texto": "Todos os produtos",
+                            "link": "/produtos/"
+                        },
+                        {
+                            "texto": "Catálogos",
+                            "link": "/catalogos/"
+                        }
+                    ]
+                },
+                {
+                    "titulo": "Modaza",
+                    "linhas": "",
+                    "links": [
+                        {
+                            "texto": "Quem somos",
+                            "link": "/#quemsomos"
+                        },
+                        {
+                            "texto": "Onde encontrar",
+                            "link": "/#ondeencontrar"
+                        },
+                        {
+                            "texto": "Perguntas frequentes",
+                            "link": "/#faq"
+                        }
+                    ]
+                },
+                {
+                    "titulo": "Atendimento",
+                    "linhas": "",
+                    "links": [
+                        {
+                            "texto": "Fale conosco",
+                            "link": "/atendimento-ao-cliente/"
+                        },
+                        {
+                            "texto": "Garantia",
+                            "link": "/garantia/"
+                        },
+                        {
+                            "texto": "Assistência técnica",
+                            "link": "/atendimento-ao-cliente/#formulario"
+                        }
+                    ]
+                }
+            ]
+        }
+    }
+}

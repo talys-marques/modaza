@@ -1,0 +1,23 @@
+/* Telas Conteúdo → Catálogo (extensions/catalogo). Usa as variáveis do admin.css. */
+
+/* Lista de produtos */
+.cat-filtros { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: 0 0 1rem; }
+.cat-filtros select, .cat-filtros input[type=search] { width: auto; min-width: 12rem; }
+.cat-col-foto { width: 4.5rem; }
+.cat-foto { display: block; width: 56px; height: 56px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; overflow: hidden; }
+.cat-foto img { width: 100%; height: 100%; object-fit: contain; }
+.cat-tabela td { vertical-align: middle; }
+.cat-selo { display: inline-block; margin-left: .35rem; padding: .05rem .45rem; border-radius: 999px; font-size: .75rem; background: #fff4d6; color: #7a5300; vertical-align: middle; }
+.cat-pendencia { color: #9a3412; }
+.cat-paginas { display: grid; gap: .75rem; margin: 2rem 0 1.5rem; }
+.cat-pagina { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; padding: 1rem 1.25rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+.cat-paginacao { display: flex; gap: .5rem; align-items: center; margin: 1rem 0; }
+
+/* Tela do produto */
+.cat-linha { display: grid; grid-template-columns: minmax(0, 2fr) minmax(12rem, 1fr); gap: 1rem; align-items: start; }
+@media (max-width: 700px) { .cat-linha { grid-template-columns: 1fr; } }
+/* Bloco com um campo só (Fotos, Ficha técnica): o título do bloco já diz o que é. */
+.cat-bloco-unico > .cf-list > .cf-list-head > .cf-label { display: none; }
+.cat-bloco-unico > .cf-list > .cf-list-head > .hint { margin-top: 0; }
+.cat-aviso { margin: 0 0 1rem; }
+.cat-lixeira { margin-top: 2rem; }

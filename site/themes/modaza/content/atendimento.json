@@ -1,0 +1,23 @@
+{
+    "title": "Atendimento ao cliente",
+    "slug": "atendimento-ao-cliente",
+    "seo_description": "Fale com a Modaza por WhatsApp, e-mail ou formulário. Garantia, assistência técnica e dúvidas sobre produtos.",
+    "fields": {
+        "lead": "Dúvidas, sugestões, reclamações ou garantia: fale com a gente pelo canal que preferir.",
+        "formulario": {
+            "chamada": "",
+            "titulo": "Envie uma mensagem",
+            "texto": "Respondemos pelo e-mail informado."
+        },
+        "garantia": {
+            "chamada": "Garantia",
+            "titulo": "Prazos, condições e certificados",
+            "texto": "Todos os produtos Modaza têm garantia contra defeitos de fabricação. Veja as condições de cada linha e baixe o certificado."
+        },
+        "faq": {
+            "chamada": "Perguntas frequentes",
+            "titulo": "Antes de escrever, veja se a resposta está aqui",
+            "texto": ""
+        }
+    }
+}

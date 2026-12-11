@@ -1,0 +1,22 @@
+# Conteúdo vivo do site: fica só no servidor (o painel grava aqui) e nunca vem do Git.
+# Ignorado também protege no deploy: um "git pull" ou "git clean -fd" não apaga estes arquivos.
+#   data/            contas, posts, páginas, produtos, configurações, versões, sessões
+#   public/uploads/  imagens enviadas pelo painel e as fotos importadas dos produtos
+/data/*
+!/data/.htaccess
+/public/uploads/*
+!/public/uploads/.htaccess
+/public/thumbs/*
+!/public/thumbs/.htaccess
+
+# Cópia baixada do servidor para tools/trazer-do-servidor.php: tem usuários, sessões e dados
+# pessoais. Apague depois de trazer as mudanças.
+/servidor/
+/public_html/
+
+# Anotação local com login e senha
+user.txt
+acesso.txt
+
+.DS_Store
+Thumbs.db

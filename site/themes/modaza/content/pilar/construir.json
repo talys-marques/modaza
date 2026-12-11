@@ -1,0 +1,35 @@
+{
+    "title": "Construir",
+    "slug": "construir",
+    "status": "published",
+    "fields": {
+        "resumo": "Pisos e revestimentos que garantem originalidade em qualquer ambiente.",
+        "capa": "/uploads/produtos/100019146/2.webp",
+        "subcategorias": [
+            {
+                "nome": "Porcelanato",
+                "texto": "Porcelanatos com o poder de criar ambientes sublimes, combinando elegância, composições versáteis e acabamento superior."
+            },
+            {
+                "nome": "Piso Vinílico",
+                "texto": "Pisos vinílicos que trazem praticidade, sofisticação e aconchego aos ambientes."
+            },
+            {
+                "nome": "Piso Laminado",
+                "texto": "Pisos laminados com visual de madeira, que deixam os ambientes práticos, sofisticados e aconchegantes."
+            },
+            {
+                "nome": "Painel Ripado",
+                "texto": "Painéis ripados que elevam o estilo e a funcionalidade de qualquer ambiente, dentro ou fora de casa."
+            },
+            {
+                "nome": "Deck",
+                "texto": "Decks de WPC duráveis, práticos de instalar e bonitos, feitos para espaços ao ar livre."
+            },
+            {
+                "nome": "Rodapé",
+                "texto": "Rodapés produzidos com materiais de alta qualidade e acabamento sofisticado."
+            }
+        ]
+    }
+}

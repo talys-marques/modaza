@@ -1,0 +1,85 @@
+{
+    "title": "Garantia",
+    "slug": "garantia",
+    "seo_description": "Prazos, condições e certificados de garantia dos produtos Modaza: revestimentos, metais, louças sanitárias e iluminação.",
+    "fields": {
+        "lead": "Todos os produtos Modaza têm garantia contra defeitos de fabricação. Veja as condições de cada linha e baixe o certificado.",
+        "linhas": [
+            {
+                "linha": "Revestimentos",
+                "produtos": "Decks, porcelanatos, painéis ripados, rodapés, pisos vinílicos e tijolos de vidro",
+                "texto": "Os revestimentos Modaza são projetados com foco em estética, funcionalidade e durabilidade, seguindo padrões avançados de qualidade. Todos têm garantia contra defeitos de fabricação a partir da data da compra, comprovada pela nota fiscal.",
+                "certificados": [
+                    {
+                        "titulo": "Porcelanatos",
+                        "arquivo": "/arquivos/garantia/politica-de-garantia-porcelanatos.pdf"
+                    },
+                    {
+                        "titulo": "Pisos vinílicos",
+                        "arquivo": "/arquivos/garantia/politica-de-garantia-pisos-vinilicos.pdf"
+                    },
+                    {
+                        "titulo": "Painéis ripados",
+                        "arquivo": "/arquivos/garantia/politica-de-garantia-paineis-ripados.pdf"
+                    },
+                    {
+                        "titulo": "Decks",
+                        "arquivo": "/arquivos/garantia/politica-de-garantia-decks.pdf"
+                    },
+                    {
+                        "titulo": "Rodapés",
+                        "arquivo": "/arquivos/garantia/politica-de-garantia-rodapes.pdf"
+                    },
+                    {
+                        "titulo": "Tijolos de vidro",
+                        "arquivo": "/arquivos/garantia/politica-de-garantia-tijolos-de-vidro.pdf"
+                    }
+                ]
+            },
+            {
+                "linha": "Metais e louças sanitárias",
+                "produtos": "Torneiras, duchas, acessórios de banheiro, cubas e vasos sanitários",
+                "texto": "Os metais e louças Modaza são pensados para a experiência de uso, com tecnologia e qualidade. Têm garantia de 5 anos contra defeitos de fabricação a partir da data da compra, comprovada pela nota fiscal.",
+                "certificados": [
+                    {
+                        "titulo": "Metais",
+                        "arquivo": "/arquivos/garantia/politica-de-garantia-metais.pdf"
+                    },
+                    {
+                        "titulo": "Louças sanitárias",
+                        "arquivo": "/arquivos/garantia/politica-de-garantia-loucas-sanitarias.pdf"
+                    }
+                ]
+            },
+            {
+                "linha": "Iluminação",
+                "produtos": "Pendentes, plafons, painéis de LED, spots, arandelas e refletores",
+                "texto": "Os produtos de iluminação Modaza são projetados com foco em estética, funcionalidade e durabilidade. Têm garantia contra defeitos de fabricação a partir da data da compra, comprovada pela nota fiscal.",
+                "certificados": [
+                    {
+                        "titulo": "Iluminação",
+                        "arquivo": "/arquivos/garantia/politica-de-garantia-iluminacao.pdf"
+                    }
+                ]
+            }
+        ],
+        "como_acionar": {
+            "chamada": "Assistência técnica",
+            "titulo": "Como acionar a garantia",
+            "passos": [
+                {
+                    "texto": "Confira o prazo na página do produto ou no verso da embalagem."
+                },
+                {
+                    "texto": "Leve o produto à loja onde ele foi comprado, com a nota ou cupom fiscal, um documento do titular da compra e um vídeo mostrando o defeito."
+                },
+                {
+                    "texto": "Se a compra foi on-line, procure a loja física mais próxima do parceiro ou escreva para o nosso atendimento."
+                },
+                {
+                    "texto": "A assistência técnica autorizada tem até 30 dias corridos, a partir do recebimento do produto, para resolver."
+                }
+            ]
+        }
+    }
+}

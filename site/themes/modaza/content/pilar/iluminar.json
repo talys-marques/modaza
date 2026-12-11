@@ -1,0 +1,31 @@
+{
+    "title": "Iluminar",
+    "slug": "iluminar",
+    "status": "published",
+    "fields": {
+        "resumo": "Do clássico ao moderno, o que há de melhor para valorizar ambientes e composições.",
+        "capa": "/uploads/produtos/100030121/2.webp",
+        "subcategorias": [
+            {
+                "nome": "Pendente",
+                "texto": "Pendentes que unem elegância, estilo e versatilidade para criar ambientes intimistas e autênticos."
+            },
+            {
+                "nome": "Plafon",
+                "texto": "Plafons que se destacam pela funcionalidade, pela versatilidade e pelo design moderno."
+            },
+            {
+                "nome": "Painel de LED",
+                "texto": "Painéis de LED funcionais e versáteis, com design moderno para iluminar qualquer cômodo."
+            },
+            {
+                "nome": "Spot LED",
+                "texto": "Spots de LED com design que se adapta a qualquer ambiente, para uma iluminação direcionada e aconchegante."
+            },
+            {
+                "nome": "Refletor",
+                "texto": "Refletores de LED duráveis e eficientes, que trazem segurança e charme para jardins, fachadas e varandas."
+            }
+        ]
+    }
+}
