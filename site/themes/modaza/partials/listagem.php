@@ -14,10 +14,21 @@ $slugPilar = $pilar['slug'] ?? '';
 $slugSub = $sub['slug'] ?? '';
 $escopo = $pilar ? ($sub ? 'em ' . $sub['nome'] : 'em ' . $pilar['nome']) : 'no catálogo';
 $total = count($produtos);
+// Topo da linha (fields/pilar.php → Topo da página): imagem de fundo e imagem da direita enviadas pelo painel
+$topo = $pilar['topo'] ?? ['fundo' => '', 'encaixe' => 'repetir', 'selo' => '', 'selo_alt' => ''];
+$foto = $topo['fundo'] !== '' && $topo['encaixe'] === 'cobrir';
+$estampa = $topo['fundo'] !== '' && !$foto ? " style=\"--estampa: url('" . e(addcslashes($topo['fundo'], "'\\")) . "')\"" : '';
 ?>
-<section class="listing-head"<?= $pilar ? ' data-pilar="' . e($slugPilar) . '"' : '' ?>>
+<section class="listing-head<?= $foto ? ' listing-head--foto' : '' ?>"<?= $pilar ? ' data-pilar="' . e($slugPilar) . '"' : '' ?><?= $estampa ?>>
+  <?php if ($foto): ?>
+    <?= image_tag($topo['fundo'], '100vw', ['alt' => '', 'class' => 'listing-head__bg', 'fetchpriority' => 'high']) ?>
+  <?php endif ?>
   <div class="container listing-head__inner">
-    <?php if ($pilar): ?>
+    <?php if ($pilar && $topo['selo'] !== ''): ?>
+      <div class="listing-head__frase listing-head__frase--imagem">
+        <?= image_tag($topo['selo'], '20rem', ['alt' => $topo['selo_alt']]) ?>
+      </div>
+    <?php elseif ($pilar): ?>
       <div class="listing-head__frase"><?= modaza_marca('frase-' . $slugPilar, '', $pilar['nome'] . ' faz parte da sua vida') ?></div>
     <?php endif ?>
     <?= modaza_trilha($trilha) ?>

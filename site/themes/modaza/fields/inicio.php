@@ -3,7 +3,7 @@
 return [
     'label' => 'Página inicial',
     'order' => 1,
-    'description' => 'Textos e fotos da página inicial. As linhas vêm das páginas de cada linha; os lançamentos, do Catálogo; as revendas e as perguntas, de "Contatos, revendas e rodapé"; os catálogos, da página Catálogos.',
+    'description' => 'Textos e fotos da página inicial. As linhas vêm das páginas de cada linha; os lançamentos, do Catálogo; os mais vistos, das visitas ao site; os posts, do blog; as revendas e as perguntas, de "Contatos, revendas e rodapé"; os catálogos, da página Catálogos.',
     'fields' => [
         'hero' => Field::group('Abertura', [
             'chamada' => Field::text('Texto pequeno acima do título', 'Ex.: Construir · Decorar · Iluminar'),
@@ -31,6 +31,12 @@ return [
             'chamada' => Field::text('Texto pequeno acima do título'),
             'titulo' => Field::text('Título'),
         ], 'A seção mostra os produtos marcados como "Lançamento" no Catálogo (até 8). Sem nenhum marcado, aparecem os Destaques.'),
+        'mais_vistos' => Field::group('Mais vistos', [
+            'exibir' => Field::select('Mostrar a seção', ['sim' => 'Sim', 'nao' => 'Não']),
+            'chamada' => Field::text('Texto pequeno acima do título', 'Ex.: Mais vistos'),
+            'titulo' => Field::text('Título', 'Ex.: Os favoritos de quem visita o site'),
+            'dias' => Field::select('Período', ['30' => 'Últimos 30 dias', '7' => 'Últimos 7 dias', '90' => 'Últimos 90 dias']),
+        ], 'Os 8 produtos mais abertos no site no período, contados sozinhos. A seção só aparece com pelo menos 4 produtos visitados. Os números ficam em Conteúdo → Mais vistos.'),
         'quem_somos' => Field::group('Quem somos', [
             'chamada' => Field::text('Texto pequeno acima do título'),
             'titulo' => Field::text('Título'),
@@ -39,6 +45,10 @@ return [
             'assinatura' => Field::text('Assinatura'),
         ]),
         'catalogos' => modaza_campo_secao('Seção dos catálogos', true, 'Os catálogos vêm da página Catálogos.'),
+        'blog' => Field::group('Blog', [
+            'chamada' => Field::text('Texto pequeno acima do título', 'Ex.: Blog'),
+            'titulo' => Field::text('Título', 'Ex.: Inspiração e dicas para o seu projeto'),
+        ], 'Os 3 posts mais recentes do blog. Sem post publicado, a seção não aparece.'),
         'onde_encontrar' => modaza_campo_secao('Onde encontrar', true, 'As revendas vêm de "Contatos, revendas e rodapé".'),
         'faq' => modaza_campo_secao('Perguntas frequentes', true, 'As perguntas vêm de "Contatos, revendas e rodapé" (as marcadas para a página inicial).'),
         'contato' => modaza_campo_secao('Contato', true),

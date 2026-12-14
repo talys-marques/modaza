@@ -49,6 +49,12 @@
             "chamada": "Lançamentos",
             "titulo": "Novidades Modaza para o seu projeto"
         },
+        "mais_vistos": {
+            "exibir": "sim",
+            "chamada": "Mais vistos",
+            "titulo": "Os favoritos de quem visita o site",
+            "dias": "30"
+        },
         "quem_somos": {
             "chamada": "Quem somos",
             "titulo": "Fazer parte da sua vida é o nosso propósito.",
@@ -60,6 +66,10 @@
             "chamada": "Catálogos",
             "titulo": "Todas as linhas em detalhes",
             "texto": "Baixe os catálogos completos, com fotos, medidas e especificações de cada produto."
+        },
+        "blog": {
+            "chamada": "Blog",
+            "titulo": "Inspiração e dicas para o seu projeto"
         },
         "onde_encontrar": {
             "chamada": "Onde encontrar",

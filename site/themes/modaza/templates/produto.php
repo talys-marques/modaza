@@ -24,6 +24,7 @@ $trilha = array_values(array_filter([
     $sub ? [$sub['nome'], $sub['url']] : null,
     [$post['title'], post_url($post)],
 ]));
+echo modaza_visto($post, !empty($preview));
 
 // Dados estruturados do produto. Sem preço de propósito: o site é um catálogo, a venda é nos parceiros.
 Seo::addGraph(array_filter([

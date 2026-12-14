@@ -2,6 +2,39 @@
 <div class="page-head"><h1>Backup e ferramentas</h1></div>
 
 <div class="panel sections">
+  <?php // [Modaza] Ambiente em atualização (app/Maintenance.php) ?>
+  <?php $updating = Maintenance::status(); ?>
+  <section class="section" id="atualizacao">
+    <header class="section-head">
+      <h2>Ambiente em atualização</h2>
+      <p>Trava o painel enquanto a infra publica uma versão nova do site.</p>
+    </header>
+    <div class="stack">
+      <?php if ($updating): ?>
+        <p><strong>Ligado</strong> desde <?= e(format_date($updating['since'], true)) ?><?= $updating['name'] !== '' ? ', por ' . e($updating['name']) : '' ?>. O painel não está salvando nada e todos veem o aviso no topo das telas.</p>
+        <form method="post" action="<?= e(url('/admin/atualizacao')) ?>">
+          <?= csrf_field() ?>
+          <input type="hidden" name="action" value="stop">
+          <button class="btn btn-primary">Encerrar atualização</button>
+        </form>
+      <?php else: ?>
+        <p class="muted">Ligue antes de copiar os dados do servidor para montar a versão nova e deixe ligado até a subida terminar.
+          Enquanto estiver ligado, todos veem um aviso no topo do painel e nada é salvo (posts, páginas, produtos, mídia, configurações),
+          então nenhuma alteração feita no meio do caminho se perde. Entrar, sair, baixar o backup e exportar continuam funcionando.</p>
+        <p class="muted">Se a subida trocar a pasta <code>data/</code>, o painel destrava sozinho quando a versão nova entra. Se não trocar, encerre aqui.
+          Sem acesso ao painel, apague <code>data/atualizacao.json</code> pelo gerenciador de arquivos da hospedagem.</p>
+        <form method="post" action="<?= e(url('/admin/atualizacao')) ?>" class="stack">
+          <?= csrf_field() ?>
+          <input type="hidden" name="action" value="start">
+          <label class="field">Recado para o time (opcional)
+            <input name="note" maxlength="300" placeholder="Ex.: Previsão de término: hoje, 18h. Dúvidas com a infra.">
+          </label>
+          <div><button class="btn btn-primary">Colocar em atualização</button></div>
+        </form>
+      <?php endif ?>
+    </div>
+  </section>
+
   <section class="section">
     <header class="section-head">
       <h2>Backup</h2>

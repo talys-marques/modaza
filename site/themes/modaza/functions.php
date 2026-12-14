@@ -157,6 +157,7 @@ function modaza_linhas(bool $vazias = false): array
             'url' => modaza_url_linha($slug),
             'resumo' => $pagina['fields']['resumo'] ?? '',
             'capa' => ($pagina['fields']['capa'] ?? '') ?: ($produtos[0]['foto'] ?? ''),
+            'topo' => ($pagina['fields']['topo'] ?? []) + ['fundo' => '', 'encaixe' => 'repetir', 'selo' => '', 'selo_alt' => ''],
             'pagina' => $pagina,
             'produtos' => $produtos,
             'subcategorias' => $subs,
@@ -376,6 +377,82 @@ function modaza_marca(string $nome, string $classe = '', string $titulo = ''): s
     $svg = (string) file_get_contents($arquivo);
     $attrs = ' class="' . e($classe) . '"' . ($titulo !== '' ? ' role="img" aria-label="' . e($titulo) . '"' : ' aria-hidden="true" focusable="false"');
     return (string) preg_replace('/<svg\b/', '<svg' . $attrs, $svg, 1);
+}
+
+/* ─── Mais vistos (extensions/mais-vistos/) ──────────────────────────────── */
+
+/**
+ * Marca que avisa a visita da página (script.js manda com sendBeacon). Vazio sem a extensão e na
+ * pré-visualização do painel, para rascunho não contar.
+ */
+function modaza_visto(array $post, bool $preview = false): string
+{
+    if (!class_exists('MaisVistos') || $preview) {
+        return '';
+    }
+    return '<span hidden data-visto="' . e(url('/vistos/' . $post['id'])) . '"></span>';
+}
+
+/** Produtos mais vistos nos últimos $dias, na ordem das visitas (só os publicados). */
+function modaza_mais_vistos(int $dias, int $limite): array
+{
+    if (!class_exists('MaisVistos')) {
+        return [];
+    }
+    $porId = array_column(modaza_produtos(), null, 'id');
+    $lista = [];
+    foreach (MaisVistos::top(MaisVistos::periodo($dias)) as $id => $visitas) {
+        if (isset($porId[$id])) {
+            $lista[] = $porId[$id];
+            if (count($lista) === $limite) {
+                break;
+            }
+        }
+    }
+    return $lista;
+}
+
+/* ─── Blog ─────────────────────────────────────────────────────────────── */
+
+/** Posts publicados, do mais novo para o mais antigo (itens do índice). */
+function modaza_posts_recentes(int $limite): array
+{
+    return array_slice(Posts::query(['type' => 'post', 'public' => true]), 0, $limite);
+}
+
+/** Cartão de um post do blog (partials/card-post.php). $nivel = nível do título (2 ou 3). */
+function modaza_cartao_post(array $post, int $nivel = 3): string
+{
+    return render_file(Themes::file('partials/card-post'), ['post' => $post, 'nivel' => $nivel]);
+}
+
+/** Começo da trilha das páginas do blog: Início › Blog (a página dos posts, se houver). */
+function modaza_trilha_blog(): array
+{
+    $trilha = [['Início', url('/')]];
+    if ($blog = Posts::blogPage()) {
+        $trilha[] = [$blog['title'], post_url($blog)];
+    }
+    return $trilha;
+}
+
+/** Categorias do blog como chips (home.php e archive.php). $atual = nome da categoria aberta. */
+function modaza_chips_blog(string $atual = ''): string
+{
+    $categorias = Posts::terms('categories');
+    if (count($categorias) < 2) {
+        return '';
+    }
+    $blog = Posts::blogPage();
+    $html = '<ul class="chips blog-chips" aria-label="Categorias do blog">';
+    if ($blog) {
+        $html .= '<li><a class="chip" href="' . e(post_url($blog)) . '"' . ($atual === '' ? ' aria-current="page"' : '') . '>Todos</a></li>';
+    }
+    foreach ($categorias as $c) {
+        $html .= '<li><a class="chip" href="' . e(term_url('category', $c['name'])) . '"' . ($c['slug'] === slugify($atual) ? ' aria-current="page"' : '') . '>'
+            . e($c['name']) . ' <span class="chip__count">' . (int) $c['count'] . '</span></a></li>';
+    }
+    return $html . '</ul>';
 }
 
 /** Página de uma subcategoria: /categoria-produto/{linha}/{subcategoria}/ */

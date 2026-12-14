@@ -1,5 +1,7 @@
 <?php /** @var string|null $error  @var string $username */ ?>
 <h1>Entrar no painel</h1>
+<?php // [Modaza] Ambiente em atualização (app/Maintenance.php) ?>
+<?php if (Maintenance::status()): ?><div class="alert alert-warning">Ambiente em atualização: dá para entrar, mas o painel não salva alterações até a infra terminar.</div><?php endif ?>
 <?php if ($error): ?><div class="alert alert-error"><?= e($error) ?></div><?php endif ?>
 <form method="post" class="stack">
   <?= csrf_field() ?>

@@ -1,7 +1,7 @@
 <?php
 /**
  * Página inicial. Textos e fotos em fields/inicio.php; as linhas vêm das páginas de cada linha,
- * os lançamentos do Catálogo, os catálogos da página Catálogos, as revendas e as perguntas de
+ * os lançamentos do Catálogo, os mais vistos da extensão mais-vistos, os posts do blog, os catálogos da página Catálogos, as revendas e as perguntas de
  * "Contatos, revendas e rodapé".
  * @var array $post  @var array $fields
  */
@@ -27,6 +27,15 @@ if ($lancamentos) {
     $destaques = array_values(array_filter(array_map(fn($sku) => $porSku[$sku] ?? null, modaza_lista($f['destaques']['skus']))));
     $vitrine = ['chamada' => $f['destaques']['chamada'], 'titulo' => $f['destaques']['titulo'], 'produtos' => $destaques];
 }
+
+// Mais vistos (extensions/mais-vistos/): só com pelo menos 4 produtos visitados no período
+$mv = $f['mais_vistos'];
+$maisVistos = $mv['exibir'] === 'sim' ? modaza_mais_vistos((int) $mv['dias'], 8) : [];
+if (count($maisVistos) < 4) {
+    $maisVistos = [];
+}
+$posts = modaza_posts_recentes(3);
+$blog = Posts::blogPage();
 
 $catalogos = array_values(array_filter(modaza_pagina('catalogos')['fields']['itens'] ?? [], fn($c) => $c['titulo'] !== ''));
 $revendas = array_values(array_filter($geral['revendas'] ?? [], fn($r) => $r['nome'] !== ''));
@@ -123,6 +132,23 @@ $cabeca = function (array $s, string $titulo = 'h2'): string {
   </section>
 <?php endif ?>
 
+<?php if ($maisVistos): ?>
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__text">
+          <?php if ($mv['chamada'] !== ''): ?><span class="eyebrow"><?= e($mv['chamada']) ?></span><?php endif ?>
+          <h2><?= e($mv['titulo'] !== '' ? $mv['titulo'] : 'Mais vistos') ?></h2>
+        </div>
+        <a class="link-arrow" href="<?= e($urlProdutos) ?>">Ver todos os produtos <?= modaza_icone('arrow-right') ?></a>
+      </div>
+      <ul class="product-grid highlights">
+        <?php foreach ($maisVistos as $p): ?><?= modaza_cartao($p, '(max-width: 56rem) 50vw, 25vw') ?><?php endforeach ?>
+      </ul>
+    </div>
+  </section>
+<?php endif ?>
+
 <?php $q = $f['quem_somos']; ?>
 <section class="section section--dark about" id="quemsomos">
   <div class="container about__grid">
@@ -156,6 +182,23 @@ $cabeca = function (array $s, string $titulo = 'h2'): string {
           </li>
         <?php endforeach ?>
       </ul>
+    </div>
+  </section>
+<?php endif ?>
+
+<?php if ($posts): ?>
+  <section class="section section--white" id="blog">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__text">
+          <?php if ($f['blog']['chamada'] !== ''): ?><span class="eyebrow"><?= e($f['blog']['chamada']) ?></span><?php endif ?>
+          <h2><?= e($f['blog']['titulo'] !== '' ? $f['blog']['titulo'] : ($blog['title'] ?? 'Blog')) ?></h2>
+        </div>
+        <?php if ($blog): ?><a class="link-arrow" href="<?= e(post_url($blog)) ?>">Ver todos os posts <?= modaza_icone('arrow-right') ?></a><?php endif ?>
+      </div>
+      <div class="post-grid">
+        <?php foreach ($posts as $p): ?><?= modaza_cartao_post($p) ?><?php endforeach ?>
+      </div>
     </div>
   </section>
 <?php endif ?>

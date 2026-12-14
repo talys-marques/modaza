@@ -54,6 +54,7 @@ $exclude = [
     '#^data/(sessions|cache|logs|import)/#',
     '#^data/not-found\.json$#',
     '#^data/envio\.json$#', // o .zip leva um novo, feito agora
+    '#^data/atualizacao\.json$#', // [Modaza] Ambiente em atualização: a versão nova chega com o painel destravado
     '#(^|/)(Thumbs\.db|\.DS_Store|desktop\.ini)$#i',
 ];
 // O que só o servidor grava (reservas, pedidos: 'server_data' das extensões): o .zip não leva,

@@ -6,9 +6,16 @@ ou push lá) com o que a Modaza precisa. O time de negócio cuida de tudo pelo p
 
 - **Conteúdo → Catálogo:** produtos, com abas por linha, filtros, busca e a marcação de
   **Lançamento** (seção Lançamentos da página inicial). Extensão `extensions/catalogo/`.
+- **Conteúdo → Mais vistos:** as páginas mais abertas no site (7, 30 ou 90 dias); os produtos
+  alimentam a seção Mais vistos da página inicial. Extensão `extensions/mais-vistos/`.
 - **Conteúdo do site:** página inicial, linhas de produtos (Construir, Decorar, Iluminar,
-  Proteger), Todos os produtos, Catálogos, Garantia, Atendimento ao cliente, Satisfação e
-  "Contatos, revendas e rodapé" (vale para todas as páginas).
+  Proteger; cada uma com a imagem de fundo e a imagem da direita do topo), Todos os produtos,
+  Catálogos, Garantia, Atendimento ao cliente, Satisfação e "Contatos, revendas e rodapé" (vale
+  para todas as páginas).
+- **Posts (blog):** posts com categorias e tags, no visual da Modaza (`themes/modaza/post.php`,
+  `home.php`, `archive.php`). Para o blog aparecer: crie em Páginas uma página "Blog", escolha-a em
+  Configurações → Página inicial → Página dos posts e inclua-a em Configurações → Menu. Os 3 posts
+  mais recentes aparecem também na página inicial.
 - **Configurações → Menu:** o menu do topo. O item que leva à página "Todos os produtos" abre o
   mega menu com as linhas e subcategorias (montado sozinho pelo tema); dá para mudar a ordem, os
   nomes, incluir páginas ou links e colocar subitens (abrem uma lista ao passar o mouse).
@@ -43,6 +50,11 @@ deixam de valer.
 - `php tools/montar-zip.php` monta o .zip (código, tema, `data/` e as fotos). Depois que o site
   estiver no ar, traga antes o que o time mudou: `php tools/trazer-do-servidor.php` (passo a passo
   no comentário de cada script).
+- **Ambiente em atualização** (Painel → Ferramentas, só administradores): ligue **antes** de copiar
+  os dados do servidor e deixe ligado até a subida terminar. Todo o painel mostra um aviso fixo e
+  nada é salvo (o backup e a exportação continuam funcionando), então nenhuma edição feita no meio
+  do caminho se perde. O .zip não leva a trava: se a subida trocar `data/`, o painel destrava
+  sozinho; senão, encerre em Ferramentas. Emergência: apague `data/atualizacao.json` no servidor.
 - Os PDFs dos catálogos (25 a 60 MB cada) não estão no repositório: envie por FTP para
   `public_html/public/arquivos/catalogos/`, os nomes listados em Conteúdo do site → Catálogos.
 - Scripts de terceiros (Analytics, Emarsys) vão em Painel → Scripts e cookies.
@@ -61,6 +73,10 @@ base, mantenha:
 - `app/SiteContent.php` e `app/Menu.php`: modelo com `'menu' => 'search'` (o `produto`) só aparece
   ao buscar no seletor de Configurações → Menu, e páginas `'shared'` ("Contatos, revendas e
   rodapé") nunca aparecem nele (`Menu::search()`).
+- `app/Maintenance.php` (novo), `app/routes/admin.php`, `app/views/admin/layout.php`, `tools.php`,
+  `login.php`, `public/assets/admin.css`, `tools/montar-zip.php` e `tools/trazer-do-servidor.php`:
+  o Ambiente em atualização (`Maintenance::guard()` recusa os POSTs do painel com 423 enquanto
+  `data/atualizacao.json` existir; o .zip não leva esse arquivo e o trazer não traz).
 - `app/Posts.php`: `indexItem()` grava o resumo `'index'` (o catálogo lista 300+ produtos sem abrir
   os arquivos) e a troca de endereço cria o redirecionamento com o prefixo.
 
@@ -202,6 +218,8 @@ do menu) e o resto do blog não muda. O núcleo nunca depende de uma extensão.
 | Extensão | O que faz |
 |---|---|
 | `extensions/wordpress-import/` | Importa o conteúdo de um WordPress. Detalhes no [README dela](extensions/wordpress-import/README.md) |
+| `extensions/catalogo/` | Tela Conteúdo → Catálogo, para cadastrar e editar os produtos. Detalhes no [README dela](extensions/catalogo/README.md) |
+| `extensions/mais-vistos/` | Conta as visitas das páginas (sem cookie) para a seção Mais vistos da página inicial e a tela Conteúdo → Mais vistos. Detalhes no [README dela](extensions/mais-vistos/README.md) |
 
 Para criar uma extensão nova, veja o [CLAUDE.md](CLAUDE.md#extensões).
 

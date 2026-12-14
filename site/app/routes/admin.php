@@ -6,11 +6,14 @@
  *
  * @var Router $router
  * @var string $path
+ * @var string $method
  */
 
 // Com a barra: /administradora/ é página pública e visitante não recebe cookie.
 if (str_starts_with($path . '/', '/admin/')) {
     Auth::startSession();
+    // [Modaza] Ambiente em atualização: nenhum POST do painel grava enquanto a infra publica o site
+    Maintenance::guard($method, $path);
 }
 
 $router->any('/admin/setup', fn() => Admin::setup());
@@ -64,3 +67,4 @@ $router->get('/admin/tools', fn() => Admin::tools());
 $router->post('/admin/tools/backup', fn() => Admin::backup());
 $router->post('/admin/tools/export', fn() => Admin::export());
 $router->post('/admin/tools/reindex', fn() => Admin::reindex());
+$router->post('/admin/atualizacao', fn() => Maintenance::toggle()); // [Modaza] liga e desliga o Ambiente em atualização

@@ -164,7 +164,7 @@ $local = fn(string $rel) => str_starts_with($rel, 'data/') ? $data . substr($rel
 // Pastas que só o servidor grava (reservas, pedidos: 'server_data' das extensões) ficam lá: são dados
 // pessoais, e o .zip também não leva (tools/montar-zip.php).
 $serverOnly = implode('|', array_map(fn($f) => preg_quote($f, '#'), Extensions::serverData()));
-$ignore = '#^data/(sessions|cache|logs|import' . ($serverOnly !== '' ? "|$serverOnly" : '') . ')/|^data/(\.lock|index\.json|search\.json|envio\.json)$|\.tmp$|^public/thumbs/|(^|/)(Thumbs\.db|\.DS_Store|desktop\.ini)$#i';
+$ignore = '#^data/(sessions|cache|logs|import' . ($serverOnly !== '' ? "|$serverOnly" : '') . ')/|^data/(\.lock|index\.json|search\.json|envio\.json|atualizacao\.json)$|\.tmp$|^public/thumbs/|(^|/)(Thumbs\.db|\.DS_Store|desktop\.ini)$#i';
 $isContent = fn(string $rel) => (bool) preg_match('#^(data/(?!\.htaccess$)|public/(wp-content/)?uploads/)#', $rel);
 
 $rels = array_keys($serverFiles + $baseFiles);

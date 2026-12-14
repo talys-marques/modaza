@@ -82,6 +82,24 @@ $name = (string) ($user['name'] ?? '');
     </div>
   </aside>
   <main class="main">
+    <?php // [Modaza] Ambiente em atualização (app/Maintenance.php): aviso fixo em todas as telas ?>
+    <?php if ($updating = Maintenance::status()): ?>
+      <div class="alert maintenance-bar" role="alert">
+        <div>
+          <strong>Ambiente em atualização: não edite nada agora.</strong>
+          A infra está publicando uma versão nova do site e o painel não está salvando alterações.
+          <span class="maintenance-meta">Desde <?= e(format_date($updating['since'], true)) ?><?= $updating['name'] !== '' ? ', por ' . e($updating['name']) : '' ?>.</span>
+          <?php if ($updating['note'] !== ''): ?><span class="maintenance-note"><?= e($updating['note']) ?></span><?php endif ?>
+        </div>
+        <?php if (Auth::isAdmin()): ?>
+          <form method="post" action="<?= e(url('/admin/atualizacao')) ?>">
+            <?= csrf_field() ?>
+            <input type="hidden" name="action" value="stop">
+            <button class="btn btn-sm">Encerrar atualização</button>
+          </form>
+        <?php endif ?>
+      </div>
+    <?php endif ?>
     <?php foreach (flash() as [$type, $message]): ?>
       <div class="alert alert-<?= e($type) ?>" role="status"><?= e($message) ?></div>
     <?php endforeach ?>

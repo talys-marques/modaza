@@ -209,6 +209,11 @@ input[type=file]::file-selector-button:hover { border-color: var(--ink); }
 .alert-success { border-left-color: var(--ok); }
 .alert-error { border-left-color: var(--danger); background: color-mix(in srgb, var(--danger) 4%, var(--panel)); white-space: pre-line; }
 .alert-warning { border-left-color: var(--gold); background: color-mix(in srgb, var(--gold) 5%, var(--panel)); }
+/* [Modaza] Ambiente em atualização (app/Maintenance.php): fixo no topo de todas as telas */
+.maintenance-bar { position: sticky; top: 0; z-index: 30; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.25rem; border-left: 4px solid var(--gold); background: color-mix(in srgb, var(--gold) 16%, var(--panel)); }
+.maintenance-bar .maintenance-meta, .maintenance-bar .maintenance-note { display: block; margin-top: .25rem; color: var(--text-2); }
+.maintenance-bar .maintenance-note { font-style: italic; }
+.maintenance-bar .btn { margin-left: 0; }
 progress { width: 100%; height: .6rem; accent-color: var(--ink); }
 .badge { display: inline-flex; align-items: center; gap: .5rem; font-size: var(--fs-label); font-weight: 600; line-height: 1.6; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--text-2); white-space: nowrap; }
 .badge::before { content: ""; width: 6px; height: 6px; flex: none; border-radius: 50%; background: var(--ink); }

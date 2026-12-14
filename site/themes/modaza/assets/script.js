@@ -22,6 +22,11 @@
   }
   document.querySelectorAll('main img').forEach(aguardarImagem);
 
+  /* ── Mais vistos ───────────────────────────────────────────────────────── */
+  // A página do produto (e a do post) conta uma visita (extensions/mais-vistos/), sem cookie
+  var visto = document.querySelector('[data-visto]');
+  if (visto && navigator.sendBeacon) navigator.sendBeacon(visto.getAttribute('data-visto'));
+
   /* ── Entrada ao rolar ──────────────────────────────────────────────────── */
   // Cabeçalhos de seção (com o marcador de formas) e as grades da home entram uma vez, ao aparecer.
   // O que já está na tela ao abrir fica como está; com movimento reduzido, nada muda.
