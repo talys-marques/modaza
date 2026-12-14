@@ -34,7 +34,11 @@ $maisVistos = $mv['exibir'] === 'sim' ? modaza_mais_vistos((int) $mv['dias'], 8)
 if (count($maisVistos) < 4) {
     $maisVistos = [];
 }
+// Blog: só com pelo menos 3 posts publicados (um post de teste sozinho não aparece no início)
 $posts = modaza_posts_recentes(3);
+if (count($posts) < 3) {
+    $posts = [];
+}
 $blog = Posts::blogPage();
 
 $catalogos = array_values(array_filter(modaza_pagina('catalogos')['fields']['itens'] ?? [], fn($c) => $c['titulo'] !== ''));

@@ -15,7 +15,7 @@ ou push lá) com o que a Modaza precisa. O time de negócio cuida de tudo pelo p
 - **Posts (blog):** posts com categorias e tags, no visual da Modaza (`themes/modaza/post.php`,
   `home.php`, `archive.php`). Para o blog aparecer: crie em Páginas uma página "Blog", escolha-a em
   Configurações → Página inicial → Página dos posts e inclua-a em Configurações → Menu. Os 3 posts
-  mais recentes aparecem também na página inicial.
+  mais recentes aparecem também na página inicial, a partir do terceiro post publicado.
 - **Configurações → Menu:** o menu do topo. O item que leva à página "Todos os produtos" abre o
   mega menu com as linhas e subcategorias (montado sozinho pelo tema); dá para mudar a ordem, os
   nomes, incluir páginas ou links e colocar subitens (abrem uma lista ao passar o mouse).

@@ -48,7 +48,7 @@ return [
         'blog' => Field::group('Blog', [
             'chamada' => Field::text('Texto pequeno acima do título', 'Ex.: Blog'),
             'titulo' => Field::text('Título', 'Ex.: Inspiração e dicas para o seu projeto'),
-        ], 'Os 3 posts mais recentes do blog. Sem post publicado, a seção não aparece.'),
+        ], 'Os 3 posts mais recentes do blog. A seção só aparece quando o blog tem pelo menos 3 posts publicados.'),
         'onde_encontrar' => modaza_campo_secao('Onde encontrar', true, 'As revendas vêm de "Contatos, revendas e rodapé".'),
         'faq' => modaza_campo_secao('Perguntas frequentes', true, 'As perguntas vêm de "Contatos, revendas e rodapé" (as marcadas para a página inicial).'),
         'contato' => modaza_campo_secao('Contato', true),
