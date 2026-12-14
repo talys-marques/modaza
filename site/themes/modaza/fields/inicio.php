@@ -36,7 +36,8 @@ return [
             'chamada' => Field::text('Texto pequeno acima do título', 'Ex.: Mais vistos'),
             'titulo' => Field::text('Título', 'Ex.: Os favoritos de quem visita o site'),
             'dias' => Field::select('Período', ['30' => 'Últimos 30 dias', '7' => 'Últimos 7 dias', '90' => 'Últimos 90 dias']),
-        ], 'Os 8 produtos mais abertos no site no período, contados sozinhos. A seção só aparece com pelo menos 4 produtos visitados. Os números ficam em Conteúdo → Mais vistos.'),
+            'quantidade' => Field::select('Quantidade', ['8' => '8 produtos (duas linhas)', '4' => '4 produtos (uma linha)']),
+        ], 'Os produtos mais abertos no site no período, contados sozinhos, sempre em linhas completas de 4: com 8 escolhidos e só 7 visitados, aparecem 4. A seção só aparece com pelo menos 4 produtos visitados. Os números ficam em Conteúdo → Mais vistos.'),
         'quem_somos' => Field::group('Quem somos', [
             'chamada' => Field::text('Texto pequeno acima do título'),
             'titulo' => Field::text('Título'),

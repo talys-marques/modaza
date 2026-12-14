@@ -9,7 +9,7 @@ ou push lá) com o que a Modaza precisa. O time de negócio cuida de tudo pelo p
 - **Conteúdo → Mais vistos:** as páginas mais abertas no site (7, 30 ou 90 dias); os produtos
   alimentam a seção Mais vistos da página inicial. Extensão `extensions/mais-vistos/`.
 - **Conteúdo do site:** página inicial, linhas de produtos (Construir, Decorar, Iluminar,
-  Proteger; cada uma com a imagem de fundo e a imagem da direita do topo), Todos os produtos,
+  Proteger; cada uma com a imagem de fundo e, se quiser, uma imagem à direita do topo), Todos os produtos,
   Catálogos, Garantia, Atendimento ao cliente, Satisfação e "Contatos, revendas e rodapé" (vale
   para todas as páginas).
 - **Posts (blog):** posts com categorias e tags, no visual da Modaza (`themes/modaza/post.php`,

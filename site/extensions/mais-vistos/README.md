@@ -2,8 +2,8 @@
 
 Extensão da Modaza. Conta quantas vezes cada página do site é aberta, para:
 
-- a seção **Mais vistos** da página inicial (os produtos mais vistos no período escolhido em
-  Conteúdo do site → Página inicial → Mais vistos);
+- a seção **Mais vistos** da página inicial (os 4 ou 8 produtos mais vistos no período escolhido em
+  Conteúdo do site → Página inicial → Mais vistos, sempre em linhas completas de 4);
 - a tela **Conteúdo → Mais vistos** do painel (produtos, posts do blog ou todas as páginas, nos
   últimos 7, 30 ou 90 dias).
 

@@ -28,12 +28,10 @@ if ($lancamentos) {
     $vitrine = ['chamada' => $f['destaques']['chamada'], 'titulo' => $f['destaques']['titulo'], 'produtos' => $destaques];
 }
 
-// Mais vistos (extensions/mais-vistos/): só com pelo menos 4 produtos visitados no período
+// Mais vistos (extensions/mais-vistos/): só linhas completas de 4 (7 visitados = 4; menos de 4 = nada)
 $mv = $f['mais_vistos'];
-$maisVistos = $mv['exibir'] === 'sim' ? modaza_mais_vistos((int) $mv['dias'], 8) : [];
-if (count($maisVistos) < 4) {
-    $maisVistos = [];
-}
+$maisVistos = $mv['exibir'] === 'sim' ? modaza_mais_vistos((int) $mv['dias'], $mv['quantidade'] === '4' ? 4 : 8) : [];
+$maisVistos = array_slice($maisVistos, 0, intdiv(count($maisVistos), 4) * 4);
 // Blog: só com pelo menos 3 posts publicados (um post de teste sozinho não aparece no início)
 $posts = modaza_posts_recentes(3);
 if (count($posts) < 3) {
@@ -72,7 +70,6 @@ $cabeca = function (array $s, string $titulo = 'h2'): string {
       <div class="hero__media">
         <figure class="hero__main">
           <?= image_tag($principal['imagem'], '(max-width: 56rem) 60vw, 30vw', ['alt' => $principal['alt'], 'fetchpriority' => 'high']) ?>
-          <div class="hero__frase"><?= modaza_marca('frase-conceito', '', 'Faz parte da sua vida') ?></div>
         </figure>
         <?php foreach (array_slice($fotos, 0, 2) as $foto): ?>
           <figure class="hero__side">
@@ -180,7 +177,7 @@ $cabeca = function (array $s, string $titulo = 'h2'): string {
         <?php foreach ($catalogos as $c): ?>
           <li>
             <a href="<?= e($urlCatalogos) ?>" class="catalog-strip__item">
-              <?php if ($c['capa'] !== ''): ?><?= image_tag($c['capa'], '(max-width: 34rem) 50vw, (max-width: 64rem) 33vw, 16vw', ['alt' => '', 'loading' => 'lazy']) ?><?php endif ?>
+              <span class="catalog-strip__capa"><?php if ($c['capa'] !== ''): ?><?= image_tag($c['capa'], '(max-width: 34rem) 50vw, (max-width: 64rem) 33vw, 16vw', ['alt' => '', 'loading' => 'lazy']) ?><?php endif ?></span>
               <span><?= e($c['titulo']) ?></span>
             </a>
           </li>

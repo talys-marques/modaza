@@ -20,7 +20,7 @@ return [
                 'repetir' => 'Repetida lado a lado (estampa)',
                 'cobrir' => 'Uma imagem só, cobrindo o topo todo (foto)',
             ], 'Estampa: a imagem se repete com 13rem (cerca de 200 px) de altura, então as bordas precisam se encaixar. Foto: use uma imagem larga, com pelo menos 1920 px, e deixe a esquerda tranquila, onde ficam o título e os textos.'),
-            'selo' => Field::image('Imagem da direita', 'Fica na caixa à direita do título, só em telas de computador. PNG ou WebP com fundo, por volta de 600 × 320 px. Vazio: a frase "… faz parte da sua vida".'),
+            'selo' => Field::image('Imagem da direita', 'Fica na caixa à direita do título, só em telas de computador. PNG ou WebP com fundo, por volta de 600 × 320 px. Vazio: o topo fica só com o título e os textos.'),
             'selo_alt' => Field::text('Descrição da imagem da direita', 'O que está escrito ou desenhado nela. Ex.: Construir faz parte da sua vida.'),
         ], 'Vale também para as páginas das subcategorias desta linha.'),
         'subcategorias' => Field::list('Textos das subcategorias', 'Subcategoria', [

@@ -1390,8 +1390,9 @@ a.chip:hover {
   display: none;
 }
 
+/* Segunda coluna só quando a linha tem imagem da direita (Topo da página no painel) */
 @media (min-width: 60rem) {
-  .listing-head[data-pilar] .listing-head__inner {
+  .listing-head[data-pilar] .listing-head__inner:has(> .listing-head__frase) {
     grid-template-columns: minmax(0, 1fr) auto;
     column-gap: 3rem;
   }
@@ -1405,14 +1406,6 @@ a.chip:hover {
     grid-column: 2;
     grid-row: 1 / span 4;
     align-self: center;
-    padding: 1.75rem 2rem;
-    background: var(--creme);
-    color: var(--carbono);
-  }
-
-  .listing-head__frase svg {
-    width: 15rem;
-    height: auto;
   }
 }
 
@@ -1433,11 +1426,6 @@ a.chip:hover {
 }
 
 /* Imagem da direita enviada pelo painel: a própria imagem faz a caixa */
-.listing-head__frase--imagem {
-  padding: 0;
-  background: none;
-}
-
 .listing-head__frase--imagem img {
   display: block;
   width: auto;
@@ -1680,21 +1668,6 @@ a.chip:hover {
   grid-row: 1 / 3;
 }
 
-/* Box de reserva (manual): painel creme que mantém a arte legível sobre as fotos */
-.hero__frase {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  padding: clamp(0.85rem, 0.5rem + 1vw, 1.35rem);
-  background: var(--creme);
-  color: var(--carbono);
-}
-
-.hero__frase svg {
-  width: clamp(4.5rem, 3rem + 4vw, 7.5rem);
-  height: auto;
-}
-
 /* Faixa com arte da marca: largura toda; o fundo da faixa é o da arte, para as bordas sumirem */
 .banner {
   display: flex;
@@ -1749,14 +1722,15 @@ a.chip:hover {
   top: 0;
   display: grid;
   place-items: center;
-  width: 3rem;
-  height: 3rem;
-  background: var(--creme);
+  width: 3.5rem;
+  height: 3.5rem;
 }
 
+/* Forma da linha direto sobre a foto (sem box); a sombra leve a mantém visível em foto clara */
 .pillar__badge svg {
-  width: 1.35rem;
-  height: 1.35rem;
+  width: 1.75rem;
+  height: 1.75rem;
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.25));
 }
 
 .pillar__body {
@@ -1837,8 +1811,10 @@ a.chip:hover {
   letter-spacing: -0.02em;
 }
 
+/* A frase ocupa a coluna do título (pedido do cliente: menos espaço vazio ao lado do manifesto) */
 .about__frase {
-  width: clamp(10rem, 7rem + 10vw, 16rem);
+  width: clamp(14rem, 8rem + 20vw, 30rem);
+  max-width: 100%;
   height: auto;
   margin-block: 1rem 0.5rem;
   color: var(--creme);
@@ -1903,12 +1879,21 @@ a.chip:hover {
   font-size: 0.9375rem;
 }
 
+/* Capa inteira, no formato dela (sem corte), dentro de um quadrado: capas em pé, deitadas ou
+   quadradas ficam na mesma base e os títulos alinhados */
+.catalog-strip__capa {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  aspect-ratio: 1;
+}
+
 .catalog-strip__item img {
-  width: 100%;
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
   border-radius: var(--radius);
-  background: #fff;
   transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
 }
 
@@ -2386,18 +2371,20 @@ a.chip:hover {
   overflow: hidden;
 }
 
+/* Capa inteira (contain), sem corte, num quadro quadrado com respiro */
 .catalog__cover {
   position: relative;
   display: block;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1;
   overflow: hidden;
-  background: #fff;
+  padding: clamp(1rem, 0.5rem + 1.5vw, 1.75rem);
+  background: var(--creme);
 }
 
 .catalog__cover img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   transition: transform 0.6s var(--ease);
 }
 
@@ -3234,20 +3221,15 @@ img[data-carregou] { animation: img-aparece .4s ease-out; }
 @keyframes frase-revela { from { clip-path: inset(0 100% 0 0); } }
 @keyframes forma-cresce { from { transform: scale(0); } }
 
-/* Montagem da frase "Faz parte da sua vida" (hero ao abrir; Quem somos ao aparecer):
+/* Montagem da frase "Faz parte da sua vida" do Quem somos ao aparecer:
    o texto se revela da esquerda e as formas crescem da base, na ordem das linhas */
 @media (prefers-reduced-motion: no-preference) {
   .hero .eyebrow::before { animation: formas-sobem .8s var(--ease) .1s backwards; }
-  .hero__frase svg { animation: frase-revela .7s var(--ease) .3s backwards; }
-  .hero__frase svg path:not([fill='currentColor']),
   .revelou > .about__frase path:not([fill='currentColor']) {
     transform-box: fill-box;
     transform-origin: 50% 100%;
     animation: forma-cresce .45s var(--ease) .75s backwards;
   }
-  .hero__frase svg path[fill='#7f97cd'] { animation-delay: .87s; }
-  .hero__frase svg path[fill='#f1bc7c'] { animation-delay: .99s; }
-  .hero__frase svg path[fill='#00829b'] { animation-delay: 1.11s; }
   .revelou > .about__frase path[fill='#f18a6a'] { animation-delay: .5s; }
   .revelou > .about__frase path[fill='#7f97cd'] { animation-delay: .62s; }
   .revelou > .about__frase path[fill='#f1bc7c'] { animation-delay: .74s; }

@@ -24,12 +24,11 @@ $estampa = $topo['fundo'] !== '' && !$foto ? " style=\"--estampa: url('" . e(add
     <?= image_tag($topo['fundo'], '100vw', ['alt' => '', 'class' => 'listing-head__bg', 'fetchpriority' => 'high']) ?>
   <?php endif ?>
   <div class="container listing-head__inner">
+    <?php // Imagem da direita só quando enviada pelo painel (a frase "… faz parte da sua vida" saiu a pedido do cliente) ?>
     <?php if ($pilar && $topo['selo'] !== ''): ?>
       <div class="listing-head__frase listing-head__frase--imagem">
         <?= image_tag($topo['selo'], '20rem', ['alt' => $topo['selo_alt']]) ?>
       </div>
-    <?php elseif ($pilar): ?>
-      <div class="listing-head__frase"><?= modaza_marca('frase-' . $slugPilar, '', $pilar['nome'] . ' faz parte da sua vida') ?></div>
     <?php endif ?>
     <?= modaza_trilha($trilha) ?>
     <h1><?= e($titulo) ?></h1>

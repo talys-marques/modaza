@@ -53,7 +53,8 @@
             "exibir": "sim",
             "chamada": "Mais vistos",
             "titulo": "Os favoritos de quem visita o site",
-            "dias": "30"
+            "dias": "30",
+            "quantidade": "8"
         },
         "quem_somos": {
             "chamada": "Quem somos",
