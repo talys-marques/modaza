@@ -14,6 +14,6 @@ return [
     'menu' => [
         ['key' => 'mais-vistos', 'url' => '/admin/mais-vistos', 'label' => 'Mais vistos', 'role' => 'author', 'group' => 'Conteúdo'],
     ],
-    // As contagens só existem no servidor: publicar um .zip novo não apaga o que já foi contado
-    'server_data' => ['vistos'],
+    // Sem 'server_data' de propósito: data/vistos/ vem no backup do painel e vai no .zip, porque a
+    // infra esvazia o public_html antes de extrair (com server_data a contagem zeraria a cada envio)
 ];

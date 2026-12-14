@@ -13,8 +13,10 @@ página em cache e deixa de fora a maioria dos robôs; os que se identificam (Go
 link) são descartados no servidor. Nada de cookie, IP ou dado do visitante: só "a página X foi aberta
 hoje", em `data/vistos/{AAAA-MM-DD}.json`. Os dias com mais de 120 dias são apagados sozinhos.
 
-`data/vistos/` só existe no servidor (`server_data`): o `.zip` de `tools/montar-zip.php` não leva e
-`tools/trazer-do-servidor.php` não traz, então publicar não zera a contagem.
+`data/vistos/` segue o caminho do resto de `data/`: vem no backup do painel, `tools/trazer-do-servidor.php`
+traz e o `.zip` de `tools/montar-zip.php` leva. Não é `server_data` de propósito: na Hostinger a infra
+esvazia o `public_html` antes de extrair, e com `server_data` a contagem zeraria a cada envio. São só
+números, sem dado pessoal.
 
 Para remover, apague a pasta `extensions/mais-vistos/`: a seção some da página inicial, o tema para
 de avisar as visitas e nada quebra. `data/vistos/` pode ser apagada junto.
