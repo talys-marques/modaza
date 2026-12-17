@@ -84,6 +84,10 @@ $name = (string) ($user['name'] ?? '');
   <main class="main">
     <?php // [Modaza] Ambiente em atualização (app/Maintenance.php): aviso fixo em todas as telas ?>
     <?php if ($updating = Maintenance::status()): ?>
+      <?php // Moldura amarela na tela toda e aba no topo: impossível não ver. O aviso lido por leitores de tela é o de baixo. ?>
+      <div class="maintenance-frame" aria-hidden="true">
+        <span class="maintenance-tab">Ambiente em atualização · não edite nada</span>
+      </div>
       <div class="alert maintenance-bar" role="alert">
         <div>
           <strong>Ambiente em atualização: não edite nada agora.</strong>

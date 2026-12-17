@@ -151,7 +151,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 1.5rem 0; }
 .section { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 1.25rem 3.5rem; padding: 2.25rem 0; }
 .section + .section { border-top: 1px solid var(--line); }
 .section-head p { margin: .55rem 0 0; color: var(--muted); font-size: var(--fs-sm); line-height: 1.55; }
-@media (max-width: 960px) { .section { grid-template-columns: 1fr; } }
+@media (max-width: 960px) { .section { grid-template-columns: minmax(0, 1fr); } }
 
 /* Atalhos para as seções (Configurações): presos no topo ao rolar; a seção atual vem de admin.js */
 .page-head:has(+ .jump) { margin-bottom: 0; padding-bottom: 1.1rem; border-bottom: 0; }
@@ -210,7 +210,11 @@ input[type=file]::file-selector-button:hover { border-color: var(--ink); }
 .alert-error { border-left-color: var(--danger); background: color-mix(in srgb, var(--danger) 4%, var(--panel)); white-space: pre-line; }
 .alert-warning { border-left-color: var(--gold); background: color-mix(in srgb, var(--gold) 5%, var(--panel)); }
 /* [Modaza] Ambiente em atualização (app/Maintenance.php): fixo no topo de todas as telas */
-.maintenance-bar { position: sticky; top: 0; z-index: 30; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.25rem; border-left: 4px solid var(--gold); background: color-mix(in srgb, var(--gold) 16%, var(--panel)); }
+.maintenance-bar { position: sticky; top: 2.75rem; z-index: 30; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.25rem; border-left: 6px solid #ffd000; background: #fff6c4; color: #2a2824; }
+/* Moldura amarela por cima de tudo (não pega cliques) e a aba com o aviso, centralizada no topo */
+.maintenance-frame { position: fixed; inset: 0; z-index: 1000; pointer-events: none; border: 6px solid #ffd000; }
+.maintenance-tab { position: absolute; top: -1px; left: 50%; transform: translateX(-50%); max-width: calc(100% - 2rem); padding: .55rem 1.75rem .7rem; border-radius: 0 0 10px 10px; background: #ffd000; color: #1d1b18; font-size: .9rem; font-weight: 700; line-height: 1.3; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: .01em; box-shadow: 0 2px 10px rgb(0 0 0 / .18); }
+.maintenance-tab::before { content: "⚠ "; }
 .maintenance-bar .maintenance-meta, .maintenance-bar .maintenance-note { display: block; margin-top: .25rem; color: var(--text-2); }
 .maintenance-bar .maintenance-note { font-style: italic; }
 .maintenance-bar .btn { margin-left: 0; }
@@ -244,6 +248,7 @@ progress { width: 100%; height: .6rem; accent-color: var(--ink); }
 .table.compact th, .table.compact td { padding-left: 0; padding-right: 1rem; }
 .table.compact th { width: 40%; font-weight: 500; color: var(--text-2); }
 .table.compact tbody tr:hover { background: none; }
+.table.compact td { overflow-wrap: anywhere; } /* caminhos longos (Servidor, em Ferramentas) não alargam a tela no celular */
 .col-title a { font: 400 var(--fs-md)/1.35 var(--serif); color: var(--ink); text-decoration: none; }
 .col-title a:hover { text-decoration: underline 1px var(--line-strong); }
 .row-meta { color: var(--muted); font-size: var(--fs-xs); margin-top: .2rem; word-break: break-all; }

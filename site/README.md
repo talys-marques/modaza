@@ -76,7 +76,10 @@ base, mantenha:
 - `app/Maintenance.php` (novo), `app/routes/admin.php`, `app/views/admin/layout.php`, `tools.php`,
   `login.php`, `public/assets/admin.css`, `tools/montar-zip.php` e `tools/trazer-do-servidor.php`:
   o Ambiente em atualização (`Maintenance::guard()` recusa os POSTs do painel com 423 enquanto
-  `data/atualizacao.json` existir; o .zip não leva esse arquivo e o trazer não traz).
+  `data/atualizacao.json` existir; o .zip não leva esse arquivo e o trazer não traz). Ligado, o
+  painel ganha moldura amarela na tela toda e uma aba com o aviso no topo (`.maintenance-frame`).
+- `public/assets/admin.css`: no celular, `.section` usa `minmax(0, 1fr)` e `.table.compact td`
+  quebra caminhos longos, senão a tabela Servidor (Ferramentas) alargava a página inteira.
 - `app/Posts.php`: `indexItem()` grava o resumo `'index'` (o catálogo lista 300+ produtos sem abrir
   os arquivos) e a troca de endereço cria o redirecionamento com o prefixo.
 
