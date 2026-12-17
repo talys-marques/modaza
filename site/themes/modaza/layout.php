@@ -206,6 +206,15 @@ $colunas = array_values(array_filter($rodape['colunas'], fn($c) => trim($c['titu
         <?php if ($whatsapp): ?><a href="<?= e($whatsapp) ?>"><?= modaza_icone('whatsapp') ?> <?= e($contato['whatsapp']) ?></a><?php endif ?>
         <?php if ($contato['email'] !== ''): ?><a href="mailto:<?= e($contato['email']) ?>"><?= modaza_icone('mail') ?> <?= e($contato['email']) ?></a><?php endif ?>
       </div>
+      <?php // Painel → Configurações → Redes sociais. ?>
+      <?php if ($social = Social::links()): ?>
+        <nav class="footer__social" aria-label="Redes sociais">
+          <?php foreach ($social as $link): ?>
+            <?php // O ícone é SVG da lista fixa de Social::networks(), por isso vai sem e(). ?>
+            <a href="<?= e($link['url']) ?>" title="<?= e($link['label']) ?>" aria-label="<?= e($link['label']) ?>" rel="me noopener"<?= $link['external'] ? ' target="_blank"' : '' ?>><?= $link['icon'] ?></a>
+          <?php endforeach ?>
+        </nav>
+      <?php endif ?>
     </div>
 
     <?php foreach ($colunas as $c): ?>

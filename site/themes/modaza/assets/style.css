@@ -1070,6 +1070,36 @@ a.chip:hover {
   color: var(--iluminar);
 }
 
+/* Ícones das redes (Configurações → Redes sociais) */
+.footer__social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.footer__social a {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid rgb(244 242 239 / 0.2);
+  border-radius: var(--radius-pill);
+  color: var(--creme);
+  transition: background 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+
+.footer__social a:hover {
+  background: var(--iluminar);
+  border-color: var(--iluminar);
+  color: var(--dark);
+  text-decoration: none;
+}
+
+.footer__social svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
 .footer__col h2 {
   margin-bottom: 1rem;
   font-size: 0.75rem;
