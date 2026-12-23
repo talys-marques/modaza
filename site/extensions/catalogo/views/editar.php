@@ -24,7 +24,15 @@ $prefixo = absolute_url($template['path'] ?: '/');
   <div class="alert alert-warning cat-aviso">Para publicar este produto, falta: <?= e(implode('; ', $falta)) ?>.</div>
 <?php endif ?>
 <?php if (trim($values['pendencia']) !== ''): ?>
-  <div class="alert alert-warning cat-aviso"><strong>Pendência:</strong> <?= e($values['pendencia']) ?></div>
+  <?php // Own form, outside the product form: catalogo.js sends it without leaving the page. ?>
+  <form method="post" class="alert alert-warning cat-aviso cat-aviso-pendencia" data-dispensar-pendencia
+        action="<?= e(url('/admin/catalogo/' . $post['id'] . '/pendencia')) ?>">
+    <?= csrf_field() ?>
+    <div><strong>Pendência:</strong> <?= e($values['pendencia']) ?>
+      <span class="hint">Anotação interna. Já resolveu? Dispense o aviso: só a anotação é apagada.</span>
+    </div>
+    <button class="btn btn-sm">Dispensar aviso</button>
+  </form>
 <?php endif ?>
 
 <form method="post" class="cf-form cat-form" data-content-form data-catalogo-form

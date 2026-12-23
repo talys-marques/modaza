@@ -10,6 +10,15 @@ dos produtos num lugar só:
   Ficha técnica, Anotação interna). As subcategorias sugerem as já usadas na linha escolhida.
   "Lançamento: Sim" põe o produto na seção Lançamentos da página inicial.
 
+Avisos no alto do produto:
+
+- **"Pendência: …"** mostra o texto de "Anotação interna", escrito à mão ou pela importação. Não some
+  sozinho: o botão **Dispensar aviso** apaga só essa anotação (o resto e a situação não mudam, e o que
+  ainda não foi salvo no formulário continua na tela), e o produto sai do filtro "Com pendência". A
+  anotação de antes fica em Versões anteriores. Texto novo em "Anotação interna" mostra o aviso de novo.
+- **"Para publicar este produto, falta: …"** é calculado a cada abertura (SKU, subcategoria, foto) e some
+  quando o que falta é preenchido e salvo. Não dá para dispensar.
+
 Os produtos são páginas comuns do Conteúdo do site (modelo `produto` do tema `themes/modaza/`). A
 extensão grava do mesmo jeito que o núcleo (`Field::clean()` + `Posts::save()`), então endereço,
 busca, SEO, versões e lixeira continuam iguais. Ao salvar, a primeira foto vira a imagem do
