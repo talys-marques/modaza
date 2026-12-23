@@ -27,6 +27,7 @@ final class CatalogoPainel
         ['titulo' => 'Textos', 'campos' => ['descricao_curta', 'descricao']],
         ['titulo' => 'Compra e garantia', 'campos' => ['link_compra', 'garantia']],
         ['titulo' => 'Fotos', 'campos' => ['imagens']],
+        ['titulo' => 'Vídeos', 'campos' => ['videos']],
         ['titulo' => 'Ficha técnica', 'campos' => ['especificacoes']],
         ['titulo' => 'Anotação interna', 'campos' => ['pendencia']],
     ];
@@ -134,6 +135,7 @@ final class CatalogoPainel
             $fields = Field::clean($template['fields'], $values);
             $fields['subcategorias'] = array_values(array_filter($fields['subcategorias'], fn($s) => $s['nome'] !== ''));
             $fields['imagens'] = array_values(array_filter($fields['imagens'], fn($i) => $i['imagem'] !== ''));
+            $fields['videos'] = array_values(array_filter($fields['videos'], fn($v) => $v['link'] !== '' || $v['titulo'] !== ''));
             $foto = $fields['imagens'][0] ?? ['imagem' => '', 'alt' => ''];
             $data = [
                 'id' => $id,
@@ -158,6 +160,9 @@ final class CatalogoPainel
                 flash('error', 'Salvo como rascunho. Para publicar, falta: ' . implode('; ', $falta) . '.');
             } else {
                 flash('success', $saved['status'] === 'published' ? 'Salvo. As mudanças já estão no site.' : 'Salvo como rascunho: o produto ainda não aparece no site.');
+            }
+            if ($ruins = self::videosInvalidos($values['videos'] ?? null)) {
+                flash('error', 'Vídeo que não vai aparecer no site: ' . implode('; ', $ruins) . '. Use o endereço completo (https://...) de um vídeo do YouTube ou do Vimeo.');
             }
             redirect('/admin/catalogo/' . $id);
         }
@@ -290,6 +295,22 @@ final class CatalogoPainel
             $falta[] = 'pelo menos uma foto';
         }
         return $falta;
+    }
+
+    /** Submitted videos the site cannot show, as typed (Field::clean() may drop a malformed link). */
+    private static function videosInvalidos($videos): array
+    {
+        $ruins = [];
+        foreach (array_filter(is_array($videos) ? $videos : [], 'is_array') as $video) {
+            $link = is_string($video['link'] ?? null) ? trim($video['link']) : '';
+            $titulo = is_string($video['titulo'] ?? null) ? trim($video['titulo']) : '';
+            if ($link === '' && $titulo !== '') {
+                $ruins[] = '“' . $titulo . '” está sem o link';
+            } elseif ($link !== '' && (!preg_match('#^https?://[^"\'<>\s]+$#i', $link) || !video_embed($link))) {
+                $ruins[] = '“' . mb_strimwidth($link, 0, 80, '…') . '”';
+            }
+        }
+        return $ruins;
     }
 
     private static function blocos(array $fields): array

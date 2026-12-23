@@ -7,7 +7,7 @@ dos produtos num lugar só:
   subcategoria e situação (publicados, rascunhos, lançamentos, com pendência), busca por nome, SKU,
   subcategoria ou palavra, e o botão "+ Novo produto".
 - `/admin/catalogo/{id}`: o produto em blocos (Identificação, Textos, Compra e garantia, Fotos,
-  Ficha técnica, Anotação interna). As subcategorias sugerem as já usadas na linha escolhida.
+  Vídeos, Ficha técnica, Anotação interna). As subcategorias sugerem as já usadas na linha escolhida.
   "Lançamento: Sim" põe o produto na seção Lançamentos da página inicial.
 
 Os produtos são páginas comuns do Conteúdo do site (modelo `produto` do tema `themes/modaza/`). A

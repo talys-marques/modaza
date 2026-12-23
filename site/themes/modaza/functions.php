@@ -166,6 +166,27 @@ function modaza_linhas(bool $vazias = false): array
     return $cache[$vazias] = $linhas;
 }
 
+/**
+ * Product videos ready to print: [['titulo' => ..., 'player' => HTML]]. Links that video_embed()
+ * does not recognise are skipped. The iframe title names the video for screen readers.
+ */
+function modaza_videos(array $videos, string $produto): array
+{
+    $lista = [];
+    foreach ($videos as $video) {
+        $player = video_embed($video['link']);
+        if ($player === null) {
+            continue;
+        }
+        $nome = $video['titulo'] !== '' ? $video['titulo'] : $produto . ($lista ? ' (' . (count($lista) + 1) . ')' : '');
+        $lista[] = [
+            'titulo' => $video['titulo'],
+            'player' => str_replace('title="Vídeo"', 'title="' . e('Vídeo: ' . $nome) . '"', $player),
+        ];
+    }
+    return $lista;
+}
+
 /** Mesma subcategoria primeiro, depois a mesma linha. */
 function modaza_relacionados(array $post, int $limite = 4): array
 {

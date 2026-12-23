@@ -2382,6 +2382,37 @@ a.chip:hover {
   }
 }
 
+/* Product videos: players side by side, or a single larger one */
+.videos__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+  gap: clamp(1.5rem, 1rem + 1.5vw, 2.25rem) clamp(1rem, 0.5rem + 1.5vw, 1.75rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.videos__grid--single {
+  grid-template-columns: minmax(0, 48rem);
+}
+
+.videos .embed {
+  margin: 0;
+}
+
+.videos .embed iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  background: var(--dark);
+}
+
+.videos__title {
+  margin: 0.85rem 0 0;
+  font-weight: 600;
+}
+
 /* ═══ Catálogos ═════════════════════════════════════════════════════════════ */
 
 .catalogs {

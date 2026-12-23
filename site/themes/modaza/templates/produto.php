@@ -1,7 +1,7 @@
 <?php
 /**
- * Página de um produto (/produtos/{endereço}/): galeria, ficha técnica, onde comprar e
- * relacionados. Campos em fields/produto.php, editados em Conteúdo → Catálogo.
+ * Página de um produto (/produtos/{endereço}/): galeria, ficha técnica, onde comprar,
+ * vídeos e relacionados. Campos em fields/produto.php, editados em Conteúdo → Catálogo.
  * @var array $post  @var array $fields
  */
 $f = $fields;
@@ -10,6 +10,7 @@ $subNome = trim($f['subcategorias'][0]['nome'] ?? '');
 $sub = $subNome !== '' ? ['nome' => $subNome, 'url' => modaza_url_sub($f['pilar'], $subNome)] : null;
 $fotos = array_values(array_filter($f['imagens'], fn($i) => $i['imagem'] !== ''));
 $ficha = modaza_ficha($f['especificacoes']);
+$videos = modaza_videos($f['videos'], $post['title']);
 $relacionados = modaza_relacionados($post);
 $geral = modaza_geral();
 $parceiro = $f['link_compra'] !== '' ? modaza_parceiro($f['link_compra']) : '';
@@ -142,6 +143,27 @@ Seo::addGraph(array_filter([
     <?php endif ?>
   </div>
 </article>
+
+<?php if ($videos): ?>
+  <section class="section section--deep videos" data-pilar="<?= e($f['pilar']) ?>" aria-labelledby="videos-titulo">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__text">
+          <span class="eyebrow"><?= count($videos) > 1 ? 'Vídeos' : 'Vídeo' ?></span>
+          <h2 id="videos-titulo">Veja o produto em vídeo</h2>
+        </div>
+      </div>
+      <ul class="videos__grid<?= count($videos) === 1 ? ' videos__grid--single' : '' ?>">
+        <?php foreach ($videos as $video): ?>
+          <li>
+            <?= $video['player'] ?>
+            <?php if ($video['titulo'] !== ''): ?><p class="videos__title"><?= e($video['titulo']) ?></p><?php endif ?>
+          </li>
+        <?php endforeach ?>
+      </ul>
+    </div>
+  </section>
+<?php endif ?>
 
 <?php if ($relacionados): ?>
   <section class="section section--white related" data-pilar="<?= e($f['pilar']) ?>">

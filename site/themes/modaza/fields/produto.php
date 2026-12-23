@@ -34,6 +34,10 @@ return [
             'imagem' => Field::image('Imagem'),
             'alt' => Field::text('Descrição da foto', 'O que aparece na foto, em poucas palavras. Ajuda quem usa leitor de tela e o Google.'),
         ], 'alt', 'A primeira foto é a do cartão nas listas. Use as setas para mudar a ordem. Fotos quadradas ficam melhores.'),
+        'videos' => Field::list('Vídeos', 'Vídeo', [
+            'link' => Field::link('Link do vídeo', 'Abra o vídeo no YouTube ou no Vimeo, copie o endereço completo e cole aqui. Ex.: https://www.youtube.com/watch?v=abc123XYZ45. O vídeo precisa ser público ou "não listado" no YouTube, ou público no Vimeo.'),
+            'titulo' => Field::text('Título (opcional)', 'Aparece abaixo do vídeo. Ex.: Como instalar o deck WPC.'),
+        ], 'titulo', 'Aparecem na página do produto, logo antes de "Você também pode gostar". Para incluir mais um, use "+ Adicionar vídeo"; as setas mudam a ordem. Sem vídeos, a seção não aparece.'),
         'especificacoes' => Field::list('Ficha técnica', 'Linha', [
             'grupo' => Field::text('Grupo', 'Título do bloco da ficha. Ex.: Informações gerais, Dimensões. Linhas com o mesmo grupo ficam juntas.'),
             'atributo' => Field::text('Atributo', 'Ex.: Cor, Material, Largura.'),
