@@ -215,6 +215,33 @@ final class CatalogoPainel
         redirect('/admin/catalogo/' . $id);
     }
 
+    /**
+     * Clears the internal note ("pendencia") and nothing else. catalogo.js calls it asking for JSON,
+     * so the product form stays on screen with whatever is not saved yet.
+     */
+    public static function dispensarPendencia(int $id): void
+    {
+        Auth::requireLogin();
+        verify_csrf();
+        $post = Posts::find($id);
+        if (!$post || $post['status'] === 'trash' || ($post['template'] ?? '') !== 'produto') {
+            if (wants_json()) {
+                json_response(['error' => 'Produto não encontrado. Ele pode ter ido para a lixeira.'], 404);
+            }
+            redirect('/admin/catalogo');
+        }
+        Auth::requireCanEdit($post);
+        if (trim((string) ($post['fields']['pendencia'] ?? '')) !== '') {
+            // The note is not public: keep updated_at (sitemap) as it was
+            Posts::save(['id' => $id, 'fields' => array_merge($post['fields'], ['pendencia' => ''])], false);
+        }
+        if (wants_json()) {
+            json_response(['ok' => true]);
+        }
+        flash('success', 'Aviso de pendência dispensado.');
+        redirect('/admin/catalogo/' . $id);
+    }
+
     public static function lixeira(int $id): void
     {
         Auth::requireLogin();
