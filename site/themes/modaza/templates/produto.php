@@ -144,7 +144,11 @@ Seo::addGraph(array_filter([
   </div>
 </article>
 
-<?php if ($videos): ?>
+<?php if ($videos && $f['video_unico'] === 'sim'): ?>
+  <section class="videos videos--full" aria-label="Vídeo do produto">
+    <?= $videos[0]['player'] ?>
+  </section>
+<?php elseif ($videos): ?>
   <section class="section section--deep videos" data-pilar="<?= e($f['pilar']) ?>" aria-labelledby="videos-titulo">
     <div class="container">
       <div class="section-head">

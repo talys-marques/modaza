@@ -2382,7 +2382,7 @@ a.chip:hover {
   }
 }
 
-/* Product videos: players side by side, or a single larger one */
+/* Product videos: players side by side, a single larger one, or one edge to edge without text (--full) */
 .videos__grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));

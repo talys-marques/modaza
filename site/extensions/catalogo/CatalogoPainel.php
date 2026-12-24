@@ -27,7 +27,7 @@ final class CatalogoPainel
         ['titulo' => 'Textos', 'campos' => ['descricao_curta', 'descricao']],
         ['titulo' => 'Compra e garantia', 'campos' => ['link_compra', 'garantia']],
         ['titulo' => 'Fotos', 'campos' => ['imagens']],
-        ['titulo' => 'Vídeos', 'campos' => ['videos']],
+        ['titulo' => 'Vídeos', 'campos' => ['video_unico', 'videos']],
         ['titulo' => 'Ficha técnica', 'campos' => ['especificacoes']],
         ['titulo' => 'Anotação interna', 'campos' => ['pendencia']],
     ];
