@@ -4,8 +4,8 @@
  * Campos em fields/garantia.php; contatos de "Contatos, revendas e rodapé".
  * @var array $post  @var array $fields
  */
-$contato = modaza_geral()['contato'] ?? ['email' => '', 'whatsapp' => ''];
-$whatsapp = modaza_whatsapp($contato['whatsapp']);
+// Email only: WhatsApp is a sales channel, not for warranty claims
+$email = modaza_geral()['contato']['email'] ?? '';
 $linhas = array_values(array_filter($fields['linhas'], fn($l) => $l['linha'] !== ''));
 $acionar = $fields['como_acionar'];
 $passos = array_values(array_filter($acionar['passos'], fn($p) => trim($p['texto']) !== ''));
@@ -57,8 +57,7 @@ $passos = array_values(array_filter($acionar['passos'], fn($p) => trim($p['texto
         </ol>
       <?php endif ?>
       <div class="claim__actions">
-        <?php if ($whatsapp): ?><a class="btn" href="<?= e($whatsapp) ?>"><?= modaza_icone('whatsapp') ?> <?= e($contato['whatsapp']) ?></a><?php endif ?>
-        <?php if ($contato['email'] !== ''): ?><a class="btn btn--ghost" href="mailto:<?= e($contato['email']) ?>"><?= modaza_icone('mail') ?> <?= e($contato['email']) ?></a><?php endif ?>
+        <?php if ($email !== ''): ?><a class="btn" href="mailto:<?= e($email) ?>"><?= modaza_icone('mail') ?> <?= e($email) ?></a><?php endif ?>
         <a class="btn btn--ghost" href="<?= e(modaza_url_pagina('atendimento', '/atendimento-ao-cliente/')) ?>#formulario">Enviar mensagem</a>
       </div>
     </div>
